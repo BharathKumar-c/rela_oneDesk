@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Email Template Editor | CareDesk Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        /* Custom scrollbar for high-density UI */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0B0C0F; }
+        ::-webkit-scrollbar-thumb { background: #2A2E36; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #4F8CFF; }
+        
+        .editor-canvas {
+            background-image: radial-gradient(#1E2128 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed-variant": "#41474d",
+                    "tertiary-container": "#d87802",
+                    "outline-variant": "#424753",
+                    "on-secondary": "#2b3136",
+                    "surface-container": "#1f1f23",
+                    "on-primary-container": "#00275f",
+                    "on-primary-fixed": "#001a43",
+                    "error": "#ffb4ab",
+                    "secondary-fixed": "#dde3e9",
+                    "text-secondary": "#9AA0A6",
+                    "text-tertiary": "#5F6368",
+                    "surface-base": "#0B0C0F",
+                    "on-background": "#e3e2e6",
+                    "status-hold": "#A855F7",
+                    "surface-container-lowest": "#0d0e11",
+                    "status-closed": "#6B7280",
+                    "primary-fixed": "#d9e2ff",
+                    "secondary-fixed-dim": "#c1c7cd",
+                    "primary-fixed-dim": "#afc6ff",
+                    "tertiary": "#ffb77b",
+                    "on-tertiary-fixed-variant": "#6d3a00",
+                    "background": "#121316",
+                    "text-primary": "#E8EAED",
+                    "surface-variant": "#343538",
+                    "on-tertiary-container": "#432100",
+                    "status-open": "#4F8CFF",
+                    "status-progress": "#F59E0B",
+                    "surface": "#121316",
+                    "surface-container-high": "#292a2d",
+                    "error-container": "#93000a",
+                    "status-resolved": "#22C55E",
+                    "on-tertiary-fixed": "#2e1500",
+                    "inverse-primary": "#0059c6",
+                    "surface-tint": "#afc6ff",
+                    "surface-dim": "#121316",
+                    "primary-container": "#528dff",
+                    "tertiary-fixed": "#ffdcc2",
+                    "secondary-container": "#41474d",
+                    "surface-bright": "#38393c",
+                    "on-secondary-container": "#b0b6bc",
+                    "surface-container-low": "#1b1b1f",
+                    "status-critical": "#EF4444",
+                    "inverse-surface": "#e3e2e6",
+                    "on-secondary-fixed": "#161c21",
+                    "surface-elevated": "#1C1F26",
+                    "primary": "#afc6ff",
+                    "secondary": "#c1c7cd",
+                    "on-primary-fixed-variant": "#004398",
+                    "on-tertiary": "#4d2700",
+                    "on-surface-variant": "#c2c6d6",
+                    "on-surface": "#e3e2e6",
+                    "tertiary-fixed-dim": "#ffb77b",
+                    "on-primary": "#002d6c",
+                    "inverse-on-surface": "#303034",
+                    "outline": "#8c909f",
+                    "border-subtle": "#1E2128",
+                    "on-error-container": "#ffdad6",
+                    "surface-container-highest": "#343538",
+                    "on-error": "#690005",
+                    "border-default": "#2A2E36"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-padding": "24px",
+                    "unit": "4px",
+                    "density-compact": "8px",
+                    "density-comfortable": "16px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["JetBrains Mono"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "label-sm": ["JetBrains Mono"],
+                    "data-tabular": ["JetBrains Mono"],
+                    "headline-md": ["Inter"],
+                    "headline-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["10px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "data-tabular": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-surface-base text-text-primary font-body-md selection:bg-primary-container selection:text-on-primary-container overflow-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full h-16 z-50 bg-surface-container border-b border-border-subtle flex justify-between items-center px-gutter">
+<div class="flex items-center gap-8">
+<div class="font-headline-sm text-headline-sm font-bold text-primary">CareDesk Admin</div>
+<div class="hidden md:flex relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-tertiary text-[20px]">search</span>
+<input class="bg-surface-container-low border border-border-default rounded text-body-sm pl-10 pr-4 py-1.5 w-64 focus:border-primary focus:ring-0 transition-colors" placeholder="Search templates..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-text-secondary hover:bg-surface-container-high transition-colors rounded">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-text-secondary hover:bg-surface-container-high transition-colors rounded">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold text-xs border border-primary/20">
+                JD
+            </div>
+</div>
+</header>
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 w-[260px] h-full z-40 bg-surface-container border-r border-border-subtle flex flex-col pt-20 pb-4">
+<div class="px-4 mb-6">
+<div class="flex items-center gap-3 px-3 py-2">
+<div class="w-8 h-8 rounded bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<div>
+<div class="font-headline-sm text-[14px] font-bold text-primary leading-tight">CareDesk</div>
+<div class="text-[10px] text-text-tertiary font-label-md uppercase tracking-wider">Health Support Portal</div>
+</div>
+</div>
+</div>
+<div class="flex-1 space-y-1 px-2">
+<a class="flex items-center gap-3 px-4 py-2.5 text-text-secondary hover:bg-surface-container-low transition-all rounded group" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-text-secondary hover:bg-surface-container-low transition-all rounded group" href="#">
+<span class="material-symbols-outlined text-[20px]">confirmation_number</span>
+<span class="font-label-md text-label-md">Tickets</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-text-secondary hover:bg-surface-container-low transition-all rounded group" href="#">
+<span class="material-symbols-outlined text-[20px]">corporate_fare</span>
+<span class="font-label-md text-label-md">Departments</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-text-secondary hover:bg-surface-container-low transition-all rounded group" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-text-secondary hover:bg-surface-container-low transition-all rounded group" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span class="font-label-md text-label-md">Knowledge Base</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-primary bg-surface-container-high border-l-[3px] border-primary transition-all rounded group" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">admin_panel_settings</span>
+<span class="font-label-md text-label-md">Administration</span>
+</a>
+</div>
+<div class="px-4 mt-auto">
+<div class="bg-surface-container-low rounded p-3 border border-border-default">
+<div class="text-[10px] font-label-md text-text-tertiary mb-1">SYSTEM STATUS</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-status-resolved animate-pulse"></span>
+<span class="text-xs text-text-secondary">All nodes operational</span>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="ml-[260px] pt-16 h-screen flex flex-col">
+<!-- Sub-header/Breadcrumb -->
+<div class="h-14 border-b border-border-subtle bg-surface-base px-6 flex items-center justify-between">
+<div class="flex items-center gap-2 text-sm">
+<span class="text-text-tertiary">Administration</span>
+<span class="material-symbols-outlined text-text-tertiary text-xs">chevron_right</span>
+<span class="text-text-primary font-medium">Email Template Editor</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-1.5 bg-surface-elevated border border-border-default rounded text-sm text-text-primary hover:bg-surface-container-high transition-colors">Discard Changes</button>
+<button class="px-4 py-1.5 bg-primary text-on-primary-container font-semibold rounded text-sm hover:opacity-90 transition-opacity">Save Template</button>
+</div>
+</div>
+<div class="flex-1 flex overflow-hidden">
+<!-- Left Side: Selection Sidebar -->
+<aside class="w-64 border-r border-border-subtle bg-surface-container-low flex flex-col">
+<div class="p-4 border-b border-border-subtle">
+<button class="w-full flex items-center justify-center gap-2 py-2 bg-primary/10 border border-primary/30 text-primary rounded text-sm font-medium hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+                        New Template
+                    </button>
+</div>
+<div class="flex-1 overflow-y-auto p-2 space-y-1">
+<div class="px-3 py-2 text-[10px] font-label-md text-text-tertiary uppercase tracking-widest">Active Templates</div>
+<button class="w-full text-left px-3 py-2.5 rounded bg-surface-container-high border-l-2 border-primary group">
+<div class="text-sm font-medium text-text-primary">New Ticket Assignment</div>
+<div class="text-[11px] text-text-tertiary mt-0.5 italic">Triggered on assignment</div>
+</button>
+<button class="w-full text-left px-3 py-2.5 rounded hover:bg-surface-container transition-colors group">
+<div class="text-sm font-medium text-text-secondary group-hover:text-text-primary">SLA Warning</div>
+<div class="text-[11px] text-text-tertiary mt-0.5 italic">Triggered at 75% threshold</div>
+</button>
+<button class="w-full text-left px-3 py-2.5 rounded hover:bg-surface-container transition-colors group">
+<div class="text-sm font-medium text-text-secondary group-hover:text-text-primary">Ticket Resolved</div>
+<div class="text-[11px] text-text-tertiary mt-0.5 italic">Customer notification</div>
+</button>
+<div class="px-3 py-2 pt-4 text-[10px] font-label-md text-text-tertiary uppercase tracking-widest">Internal Alerts</div>
+<button class="w-full text-left px-3 py-2.5 rounded hover:bg-surface-container transition-colors group">
+<div class="text-sm font-medium text-text-secondary group-hover:text-text-primary">System Critical Error</div>
+<div class="text-[11px] text-text-tertiary mt-0.5 italic">IT Infrastructure alert</div>
+</button>
+</div>
+</aside>
+<!-- Main Split Editor -->
+<div class="flex-1 flex bg-surface-base">
+<!-- Editor Pane -->
+<section class="flex-1 border-r border-border-subtle flex flex-col">
+<div class="p-6 space-y-6 overflow-y-auto">
+<!-- Metadata Fields -->
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1.5">
+<label class="text-[10px] font-label-md text-text-tertiary uppercase">Template Name</label>
+<input class="w-full bg-surface-base border border-border-default rounded px-3 py-2 text-sm focus:border-primary focus:ring-0" type="text" value="New Ticket Assignment"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-[10px] font-label-md text-text-tertiary uppercase">Internal ID</label>
+<input class="w-full bg-surface-container-lowest border border-border-default rounded px-3 py-2 text-sm text-text-tertiary cursor-not-allowed" disabled="" type="text" value="TEMP_ASSIGN_01"/>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-[10px] font-label-md text-text-tertiary uppercase">Subject Line</label>
+<input class="w-full bg-surface-base border border-border-default rounded px-3 py-2 text-sm font-label-md focus:border-primary focus:ring-0" type="text" value="[CareDesk] New Ticket Assigned: {{ticket_id}} - {{subject}}"/>
+</div>
+<!-- Editor Toolbar -->
+<div class="space-y-1.5">
+<label class="text-[10px] font-label-md text-text-tertiary uppercase">Email Body</label>
+<div class="border border-border-default rounded overflow-hidden flex flex-col bg-surface-container-low">
+<div class="bg-surface-container border-b border-border-default px-3 py-2 flex items-center justify-between">
+<div class="flex items-center gap-1">
+<button class="p-1.5 hover:bg-surface-container-high rounded text-text-secondary" title="Bold"><span class="material-symbols-outlined text-[18px]">format_bold</span></button>
+<button class="p-1.5 hover:bg-surface-container-high rounded text-text-secondary" title="Italic"><span class="material-symbols-outlined text-[18px]">format_italic</span></button>
+<div class="w-px h-4 bg-border-default mx-1"></div>
+<button class="p-1.5 hover:bg-surface-container-high rounded text-text-secondary" title="Link"><span class="material-symbols-outlined text-[18px]">link</span></button>
+<button class="p-1.5 hover:bg-surface-container-high rounded text-text-secondary" title="Image"><span class="material-symbols-outlined text-[18px]">image</span></button>
+<div class="w-px h-4 bg-border-default mx-1"></div>
+<button class="p-1.5 hover:bg-surface-container-high rounded text-text-secondary" title="List"><span class="material-symbols-outlined text-[18px]">format_list_bulleted</span></button>
+</div>
+<div class="relative">
+<button class="flex items-center gap-2 px-3 py-1 bg-surface-elevated border border-border-default rounded text-[11px] font-label-md text-text-primary hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-[14px]">add_circle</span>
+                                            Insert Variable
+                                            <span class="material-symbols-outlined text-[14px]">expand_more</span>
+</button>
+</div>
+</div>
+<textarea class="w-full bg-surface-base border-0 p-4 font-label-md text-sm leading-relaxed focus:ring-0 min-h-[320px] text-on-surface" spellcheck="false">Dear {{agent_name}},
+
+A new support ticket has been assigned to your department. 
+
+Ticket Details:
+- ID: {{ticket_id}}
+- Priority: {{priority}}
+- Subject: {{subject}}
+
+Please review the ticket clinical notes and respond within the next 4 hours as per our SLA guidelines.
+
+Regards,
+CareDesk Support Team</textarea>
+</div>
+</div>
+<!-- Sender Settings Section -->
+<div class="pt-6 border-t border-border-subtle grid grid-cols-2 gap-6">
+<div class="space-y-4">
+<h3 class="text-xs font-semibold text-text-primary uppercase tracking-wider">Delivery Configuration</h3>
+<div class="space-y-3">
+<div class="space-y-1">
+<label class="text-[10px] font-label-md text-text-tertiary">Sender Name</label>
+<input class="w-full bg-surface-base border border-border-default rounded px-3 py-1.5 text-xs focus:border-primary focus:ring-0" type="text" value="CareDesk Support"/>
+</div>
+<div class="space-y-1">
+<label class="text-[10px] font-label-md text-text-tertiary">Reply-to Address</label>
+<input class="w-full bg-surface-base border border-border-default rounded px-3 py-1.5 text-xs focus:border-primary focus:ring-0" type="text" value="noreply@caredesk-hospital.com"/>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<h3 class="text-xs font-semibold text-text-primary uppercase tracking-wider">Test Environment</h3>
+<div class="p-4 bg-surface-container-lowest border border-border-subtle rounded space-y-3">
+<p class="text-[11px] text-text-tertiary">Send a copy of this template to yourself to verify formatting and clinical branding.</p>
+<div class="flex gap-2">
+<input class="flex-1 bg-surface-base border border-border-default rounded px-3 py-1.5 text-xs focus:border-primary focus:ring-0" placeholder="admin@caredesk.com" type="email"/>
+<button class="px-3 py-1.5 bg-surface-elevated text-text-primary border border-border-default rounded text-xs font-medium hover:border-primary transition-all">Send Test</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Preview Pane -->
+<section class="w-[480px] bg-surface-container-lowest flex flex-col editor-canvas">
+<div class="h-12 border-b border-border-subtle bg-surface-container px-4 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">visibility</span>
+<span class="text-xs font-semibold text-text-primary uppercase tracking-wider">Clinical Precision Preview</span>
+</div>
+<div class="flex gap-1">
+<button class="p-1 text-primary"><span class="material-symbols-outlined text-[18px]">desktop_windows</span></button>
+<button class="p-1 text-text-tertiary hover:text-text-secondary transition-colors"><span class="material-symbols-outlined text-[18px]">smartphone</span></button>
+</div>
+</div>
+<!-- Email Wrapper -->
+<div class="flex-1 p-8 overflow-y-auto flex flex-col items-center">
+<div class="w-full max-w-md bg-white text-slate-800 rounded-lg shadow-2xl overflow-hidden border border-slate-200">
+<!-- Branding Header -->
+<div class="bg-slate-900 px-6 py-6 flex items-center justify-between border-b-4 border-primary">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 bg-primary rounded-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[16px]" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<span class="text-white font-bold text-sm tracking-tight">CAREDESK <span class="font-normal text-slate-400">HEALTH</span></span>
+</div>
+<span class="text-[10px] text-slate-500 font-mono">ID: TKT-2904-B</span>
+</div>
+<!-- Content -->
+<div class="p-8 space-y-6">
+<div class="space-y-2">
+<p class="text-sm">Dear <strong>Sarah Jenkins</strong>,</p>
+<p class="text-sm text-slate-600 leading-relaxed">A new support ticket has been assigned to your department for clinical review.</p>
+</div>
+<div class="bg-slate-50 rounded-md p-5 border border-slate-200 space-y-3">
+<h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-widest border-b border-slate-200 pb-2">Ticket Summary</h4>
+<div class="grid grid-cols-[80px_1fr] gap-y-2 text-xs">
+<span class="text-slate-500">Ticket ID</span>
+<span class="font-semibold text-slate-900">TKT-88421</span>
+<span class="text-slate-500">Priority</span>
+<span class="flex items-center gap-1.5 font-semibold text-red-600">
+<span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
+                                            High - Urgent
+                                        </span>
+<span class="text-slate-500">Subject</span>
+<span class="font-semibold text-slate-900">EMR Connectivity Issue - Floor 4 Oncology</span>
+</div>
+</div>
+<p class="text-sm text-slate-600 leading-relaxed">
+                                    Please review the ticket clinical notes and respond within the next 4 hours as per our SLA guidelines.
+                                </p>
+<div class="pt-6 border-t border-slate-100">
+<a class="inline-block px-6 py-2.5 bg-[#4F8CFF] text-white text-xs font-bold rounded shadow-lg hover:bg-[#3d7ae8] transition-colors" href="#">
+                                        Open Ticket in Portal
+                                    </a>
+</div>
+</div>
+<!-- Footer -->
+<div class="bg-slate-50 px-6 py-6 border-t border-slate-100 text-center">
+<p class="text-[10px] text-slate-400 mb-1">CareDesk Hospital Management System</p>
+<p class="text-[10px] text-slate-400">123 Clinical Way, Metro City Health District</p>
+<div class="mt-4 flex justify-center gap-4">
+<a class="text-[10px] text-slate-400 underline decoration-slate-300" href="#">Privacy Policy</a>
+<a class="text-[10px] text-slate-400 underline decoration-slate-300" href="#">Manage Notifications</a>
+</div>
+</div>
+</div>
+<div class="mt-8 w-full max-w-md bg-surface-elevated/40 border border-border-default border-dashed rounded p-4 text-center">
+<span class="text-[10px] font-label-md text-text-tertiary italic">End of live preview. Data populated using mock variable 'SARAH_JENKINS_MOCK_01'.</span>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Floating Tooltip for variables (Hidden by default) -->
+<div class="hidden absolute z-[100] bg-surface-elevated border border-border-default rounded shadow-xl w-56 overflow-hidden" id="variable-tooltip">
+<div class="px-3 py-2 bg-surface-container border-b border-border-subtle text-[10px] font-bold text-text-tertiary uppercase tracking-widest">Available Fields</div>
+<div class="max-h-64 overflow-y-auto p-1">
+<button class="w-full text-left px-3 py-2 text-xs hover:bg-primary/10 hover:text-primary rounded transition-colors flex justify-between group">
+<span>Ticket ID</span>
+<span class="text-[10px] text-text-tertiary group-hover:text-primary opacity-60">id</span>
+</button>
+<button class="w-full text-left px-3 py-2 text-xs hover:bg-primary/10 hover:text-primary rounded transition-colors flex justify-between group">
+<span>Agent Name</span>
+<span class="text-[10px] text-text-tertiary group-hover:text-primary opacity-60">agent</span>
+</button>
+<button class="w-full text-left px-3 py-2 text-xs hover:bg-primary/10 hover:text-primary rounded transition-colors flex justify-between group">
+<span>Customer Name</span>
+<span class="text-[10px] text-text-tertiary group-hover:text-primary opacity-60">customer</span>
+</button>
+<button class="w-full text-left px-3 py-2 text-xs hover:bg-primary/10 hover:text-primary rounded transition-colors flex justify-between group">
+<span>Subject</span>
+<span class="text-[10px] text-text-tertiary group-hover:text-primary opacity-60">subj</span>
+</button>
+<button class="w-full text-left px-3 py-2 text-xs hover:bg-primary/10 hover:text-primary rounded transition-colors flex justify-between group">
+<span>Priority</span>
+<span class="text-[10px] text-text-tertiary group-hover:text-primary opacity-60">pri</span>
+</button>
+<button class="w-full text-left px-3 py-2 text-xs hover:bg-primary/10 hover:text-primary rounded transition-colors flex justify-between group">
+<span>Due Date</span>
+<span class="text-[10px] text-text-tertiary group-hover:text-primary opacity-60">due</span>
+</button>
+</div>
+</div>
+<script>
+        // Simple Interaction logic
+        const insertBtn = document.querySelector('button:has(span:contains("Insert Variable"))');
+        // Because of the 'contains' selector not being standard, let's use a simpler one
+        const buttons = Array.from(document.querySelectorAll('button'));
+        const variableBtn = buttons.find(b => b.textContent.includes('Insert Variable'));
+        const tooltip = document.getElementById('variable-tooltip');
+
+        if (variableBtn) {
+            variableBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const rect = variableBtn.getBoundingClientRect();
+                tooltip.style.top = `${rect.bottom + 5}px`;
+                tooltip.style.left = `${rect.left}px`;
+                tooltip.classList.toggle('hidden');
+            });
+        }
+
+        window.addEventListener('click', () => {
+            tooltip.classList.add('hidden');
+        });
+
+        // Live Preview Sync (Placeholder)
+        const textarea = document.querySelector('textarea');
+        textarea.addEventListener('input', (e) => {
+            // In a real app, this would update the iframe or div content
+            // We just trigger a subtle animation on the preview window to indicate activity
+            const previewCard = document.querySelector('.editor-canvas > div:nth-child(2) > div');
+            previewCard.classList.add('ring-2', 'ring-primary/20');
+            setTimeout(() => previewCard.classList.remove('ring-2', 'ring-primary/20'), 300);
+        });
+    </script>
+</body></html>

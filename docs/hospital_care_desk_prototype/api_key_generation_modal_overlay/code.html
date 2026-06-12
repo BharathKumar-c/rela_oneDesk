@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en" style=""><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MedHelp Enterprise - System Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0B0C0F;
+            color: #E8EAED;
+            margin: 0;
+            overflow: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+            font-size: 20px;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0B0C0F;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #2A2E36;
+            border-radius: 2px;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #4F8CFF !important;
+            box-shadow: none !important;
+        }
+        .sidebar-item-active {
+            color: #4F8CFF;
+            background-color: #1C1F26;
+            border-left: 3px solid #4F8CFF;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary": "#c1c7cd",
+                      "on-secondary-fixed": "#161c21",
+                      "border-subtle": "#1E2128",
+                      "status-resolved": "#22C55E",
+                      "on-tertiary": "#4d2700",
+                      "surface": "#121316",
+                      "inverse-primary": "#0059c6",
+                      "tertiary-fixed": "#ffdcc2",
+                      "on-primary": "#002d6c",
+                      "outline": "#8c909f",
+                      "error": "#ffb4ab",
+                      "surface-container-highest": "#343538",
+                      "text-tertiary": "#5F6368",
+                      "surface-elevated": "#1C1F26",
+                      "background": "#121316",
+                      "on-secondary-container": "#b0b6bc",
+                      "tertiary-container": "#d87802",
+                      "secondary-fixed": "#dde3e9",
+                      "status-open": "#4F8CFF",
+                      "on-primary-fixed": "#001a43",
+                      "secondary-fixed-dim": "#c1c7cd",
+                      "surface-tint": "#afc6ff",
+                      "surface-bright": "#38393c",
+                      "primary-fixed-dim": "#afc6ff",
+                      "on-secondary": "#2b3136",
+                      "on-surface": "#e3e2e6",
+                      "on-primary-container": "#00275f",
+                      "surface-variant": "#343538",
+                      "surface-dim": "#121316",
+                      "on-surface-variant": "#c2c6d6",
+                      "surface-container-lowest": "#0d0e11",
+                      "on-secondary-fixed-variant": "#41474d",
+                      "on-tertiary-container": "#432100",
+                      "tertiary-fixed-dim": "#ffb77b",
+                      "status-critical": "#EF4444",
+                      "on-error": "#690005",
+                      "status-hold": "#A855F7",
+                      "surface-container": "#1f1f23",
+                      "primary-fixed": "#d9e2ff",
+                      "inverse-surface": "#e3e2e6",
+                      "border-default": "#2A2E36",
+                      "on-background": "#e3e2e6",
+                      "outline-variant": "#424753",
+                      "status-progress": "#F59E0B",
+                      "on-tertiary-fixed-variant": "#6d3a00",
+                      "surface-base": "#0B0C0F",
+                      "on-tertiary-fixed": "#2e1500",
+                      "on-error-container": "#ffdad6",
+                      "secondary-container": "#41474d",
+                      "primary-container": "#528dff",
+                      "on-primary-fixed-variant": "#004398",
+                      "surface-container-high": "#292a2d",
+                      "inverse-on-surface": "#303034",
+                      "text-secondary": "#9AA0A6",
+                      "surface-container-low": "#1b1b1f",
+                      "status-closed": "#6B7280",
+                      "error-container": "#93000a",
+                      "primary": "#afc6ff",
+                      "tertiary": "#ffb77b",
+                      "text-primary": "#E8EAED"
+              },
+              "fontFamily": {
+                      "body-md": ["Inter"],
+                      "label-sm": ["JetBrains Mono"],
+                      "headline-sm": ["Inter"],
+                      "label-md": ["JetBrains Mono"]
+              },
+              "fontSize": {
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-sm": ["10px", {"lineHeight": "14px", "fontWeight": "500"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-surface-base flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-[260px] bg-surface-container border-r border-border-subtle flex flex-col z-40 fixed left-0 top-0 h-full">
+<div class="px-gutter h-16 flex items-center border-b border-border-subtle">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-primary-container rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container">medical_services</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary leading-tight">CareDesk</h1>
+<p class="font-label-sm text-label-sm text-text-secondary uppercase tracking-wider">Admin Portal</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 py-4 overflow-y-auto custom-scrollbar">
+<!-- General Section -->
+<div class="mb-6">
+<h3 class="px-6 mb-2 font-label-sm text-label-sm text-text-tertiary uppercase tracking-widest">General</h3>
+<a class="flex items-center gap-3 px-6 py-2 text-text-secondary hover:bg-surface-container-low transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">System Settings</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2 text-text-secondary hover:bg-surface-container-low transition-all" href="#">
+<span class="material-symbols-outlined">palette</span>
+<span class="font-label-md text-label-md">Branding</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2 hover:bg-surface-container-low" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-md text-label-md">Notifications</span>
+</a>
+</div>
+<!-- Departments Section -->
+<div class="mb-6">
+<h3 class="px-6 mb-2 font-label-sm text-label-sm text-text-tertiary uppercase tracking-widest">Departments</h3>
+<a class="flex items-center gap-3 px-6 py-2 text-text-secondary hover:bg-surface-container-low transition-all" href="#">
+<span class="material-symbols-outlined">corporate_fare</span>
+<span class="font-label-md text-label-md">Department List</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2 text-text-secondary hover:bg-surface-container-low transition-all" href="#">
+<span class="material-symbols-outlined">category</span>
+<span class="font-label-md text-label-md">Categories</span>
+</a>
+</div>
+<!-- Users Section -->
+<div class="mb-6">
+<h3 class="px-6 mb-2 font-label-sm text-label-sm text-text-tertiary uppercase tracking-widest">Users</h3>
+<a class="flex items-center gap-3 px-6 py-2 text-text-secondary hover:bg-surface-container-low transition-all" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Roles &amp; Permissions</span>
+</a>
+</div>
+<!-- Tickets Section -->
+<div class="mb-6">
+<h3 class="px-6 mb-2 font-label-sm text-label-sm text-text-tertiary uppercase tracking-widest">Tickets</h3>
+<a class="flex items-center gap-3 px-6 py-2 text-text-secondary hover:bg-surface-container-low transition-all" href="#">
+<span class="material-symbols-outlined">gavel</span>
+<span class="font-label-md text-label-md">SLA Policies</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2 text-text-secondary hover:bg-surface-container-low transition-all" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="font-label-md text-label-md">Workflows</span>
+</a>
+</div>
+<!-- Integrations Section -->
+<div class="mb-6">
+<h3 class="px-6 mb-2 font-label-sm text-label-sm text-text-tertiary uppercase tracking-widest">Integrations</h3>
+<a class="flex items-center gap-3 px-6 py-2 text-text-secondary hover:bg-surface-container-low transition-all sidebar-item-active" href="#">
+<span class="material-symbols-outlined">mail</span>
+<span class="font-label-md text-label-md">Email</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2 text-text-secondary hover:bg-surface-container-low transition-all" href="#">
+<span class="material-symbols-outlined">vpn_key</span>
+<span class="font-label-md text-label-md">SSO</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2 text-text-secondary hover:bg-surface-container-low transition-all" href="#">
+<span class="material-symbols-outlined">api</span>
+<span class="font-label-md text-label-md">API</span>
+</a>
+</div>
+</nav>
+<div class="p-4 border-t border-border-subtle flex items-center gap-3">
+<img class="w-8 h-8 rounded-full border border-border-subtle object-cover" data-alt="Close-up professional portrait of a male hospital administrator with a calm and confident expression, wearing a navy blue blazer and white clinical shirt, set against a blurred medical background of a modern hospital hallway with soft blue lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzZnWbAd3SfvxpXF4MPw67DuVpwHWPHduGl0KPFWYoyDf6C2THPORSQeHaOjoWYIXGKhVFaAJiQlKqLAJvM_lxGu9nO6PiR12qt6XlGAqnvON7Eg8cURFi-JUyPBgvMu6ey7NJb5dF1OFs1_1KVAqgPuI1WugOBQCPebKeRdU63KFJKPBoRaYnt8eGcVEBBy9Pebgui9D4sopNrMEC9ORkSgwtpn8ROMuQeZbbJuPrdlm5zCrGjmqU_lxS7JDdJxnQriz6Fd7i1dU"/>
+<div class="flex-1 min-w-0">
+<p class="font-label-md text-text-primary truncate">Dr. Aris Thorne</p>
+<p class="font-label-sm text-text-tertiary truncate">System Architect</p>
+</div>
+<span class="material-symbols-outlined text-text-secondary cursor-pointer">logout</span>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[260px] flex-1 flex flex-col relative h-full">
+<!-- Top Header Bar -->
+<header class="h-16 bg-surface-container border-b border-border-subtle flex items-center justify-between px-gutter sticky top-0 z-30">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-text-secondary font-label-md">
+<span class="">Administration</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-text-primary">Integration Settings</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-tertiary">search</span>
+<input class="bg-surface-base border border-border-default rounded py-1.5 pl-10 pr-4 w-64 text-body-md font-body-md placeholder:text-text-tertiary" placeholder="Search settings..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-text-secondary">help_outline</span>
+<span class="material-symbols-outlined text-text-secondary">notifications</span>
+</div>
+</div>
+</header>
+<!-- Form Scroll Area -->
+<div class="flex-1 overflow-y-auto custom-scrollbar p-gutter pb-32"><div class="max-w-4xl mx-auto space-y-8"><div class="mb-8"><div><h2 class="font-headline-sm text-headline-sm text-text-primary">Integration Settings</h2><p class="font-body-md text-text-tertiary mt-1">Manage external service connections and hospital-wide authentication.</p></div></div><section class="bg-surface-container border border-border-subtle rounded p-6"><div class="flex items-center gap-2 mb-6"><span class="material-symbols-outlined text-primary">vpn_key</span><h3 class="font-headline-sm text-headline-sm">Single Sign-On (SSO)</h3></div><div class="space-y-4"><div class="flex items-center justify-between p-4 bg-surface-base border border-border-default rounded"><div class="flex items-center gap-4"><div class="w-10 h-10 bg-surface-container rounded flex items-center justify-center"><span class="material-symbols-outlined text-primary">cloud</span></div><div><p class="font-label-md text-text-primary">Microsoft Azure AD</p><p class="font-label-sm text-text-tertiary">Enterprise identity provider</p></div></div><div class="flex items-center gap-3"><span class="px-2 py-1 bg-status-resolved/10 text-status-resolved text-label-sm rounded border border-status-resolved/20">Connected</span><button class="text-primary font-label-sm hover:underline">Configure</button></div></div><div class="flex items-center justify-between p-4 bg-surface-base border border-border-default rounded"><div class="flex items-center gap-4"><div class="w-10 h-10 bg-surface-container rounded flex items-center justify-center"><span class="material-symbols-outlined text-text-secondary">security</span></div><div><p class="font-label-md text-text-primary">SAML 2.0</p><p class="font-label-sm text-text-tertiary">Generic SAML integration</p></div></div><button class="px-4 py-1.5 border border-border-default rounded text-label-sm hover:bg-surface-container-low transition-colors">Configure</button></div></div></section><section class="bg-surface-container border border-border-subtle rounded p-6"><div class="flex items-center gap-2 mb-6"><span class="material-symbols-outlined text-primary">mail</span><h3 class="font-headline-sm text-headline-sm">Email Service (SMTP/IMAP)</h3></div><div class="grid grid-cols-1 md:grid-cols-2 gap-6"><div class="space-y-2"><label class="font-label-sm text-text-secondary uppercase tracking-wider">SMTP Server</label><input class="w-full bg-surface-base border border-border-default rounded px-4 py-2 text-body-md" type="text" value="smtp.hospital-mail.org"/></div><div class="space-y-2"><label class="font-label-sm text-text-secondary uppercase tracking-wider">Port</label><input class="w-full bg-surface-base border border-border-default rounded px-4 py-2 text-body-md" type="text" value="587"/></div></div><div class="mt-6 flex justify-end"><button class="px-6 py-2 border border-primary text-primary rounded font-label-md hover:bg-primary/10 transition-colors">Test Connection</button></div></section><section class="bg-surface-container border border-border-subtle rounded p-6"><div class="flex items-center justify-between mb-6"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary">api</span><h3 class="font-headline-sm text-headline-sm">API &amp; Webhooks</h3></div><button class="px-4 py-2 bg-primary text-on-primary-container rounded font-label-md font-bold hover:opacity-90 transition-all" onclick="document.getElementById('api-key-modal').classList.remove('hidden')">Generate New API Key</button></div><div class="overflow-hidden border border-border-default rounded"><table class="w-full text-left border-collapse"><thead class="bg-surface-base border-b border-border-default"><tr class="text-label-sm text-text-tertiary uppercase tracking-widest"><th class="p-4 font-medium">Active API Keys</th><th class="p-4 font-medium">Created Date</th><th class="p-4 font-medium text-right">Action</th></tr></thead><tbody class="divide-y divide-border-default"><tr class="bg-surface-container/50"><td class="p-4 font-label-md text-text-primary">••••••••••••4k29</td><td class="p-4 font-label-sm text-text-secondary">Oct 12, 2023</td><td class="p-4 text-right"><button class="text-status-critical font-label-sm hover:underline">Revoke</button></td></tr><tr class="bg-surface-container/50"><td class="p-4 font-label-md text-text-primary">••••••••••••9x11</td><td class="p-4 font-label-sm text-text-secondary">Aug 05, 2023</td><td class="p-4 text-right"><button class="text-status-critical font-label-sm hover:underline">Revoke</button></td></tr></tbody></table></div></section></div></div>
+<!-- Sticky Footer Action Bar -->
+<footer class="absolute bottom-0 left-0 right-0 h-20 bg-surface-container/80 backdrop-blur-md border-t border-border-subtle flex items-center justify-end px-12 gap-4 z-40">
+<button class="px-6 py-2.5 rounded text-text-secondary font-label-md hover:text-text-primary transition-colors">Discard Changes</button>
+<button class="px-8 py-2.5 bg-primary text-on-primary-container font-label-md rounded font-bold hover:opacity-90 active:scale-95 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">save</span>
+                Save Configuration
+            </button>
+</footer>
+</main>
+<!-- Visual Polish: Subtle Gradient Overlay -->
+<div class="fixed inset-0 pointer-events-none z-50 mix-blend-overlay opacity-5 bg-[radial-gradient(circle_at_50%_0%,_#ffffff_0%,_transparent_100%)]"></div>
+<script>
+        // Micro-interactions for toggle switches
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const dot = this.nextElementSibling;
+                if (this.checked) {
+                    dot.classList.add('translate-x-5', 'bg-primary');
+                    dot.parentElement.classList.add('bg-primary/20');
+                } else {
+                    dot.classList.remove('translate-x-5', 'bg-primary');
+                    dot.parentElement.classList.remove('bg-primary/20');
+                }
+            });
+        });
+
+        // Simple notification for "Save" feedback simulation
+        const saveBtn = document.querySelector('button.bg-primary');
+        saveBtn.addEventListener('click', () => {
+            saveBtn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Saving...';
+            setTimeout(() => {
+                saveBtn.innerHTML = '<span class="material-symbols-outlined">check_circle</span> Saved Successfully';
+                setTimeout(() => {
+                    saveBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">save</span> Save Configuration';
+                }, 2000);
+            }, 1000);
+        });
+    </script>
+<div class="fixed inset-0 z-[100] flex items-center justify-center p-4 hidden" id="api-key-modal">
+<div class="absolute inset-0 bg-surface-base/60 backdrop-blur-md"></div>
+<div class="relative w-full max-w-md bg-surface-container border border-border-default rounded-lg shadow-2xl overflow-hidden">
+<div class="flex items-center justify-between p-4 border-b border-border-subtle">
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Generate New API Key</h3>
+<button class="text-text-tertiary hover:text-text-primary transition-colors" onclick="document.getElementById('api-key-modal').remove()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-6 space-y-6">
+<div class="space-y-2">
+<label class="font-label-sm text-text-secondary uppercase tracking-wider">Key Name</label>
+<input class="w-full bg-surface-base border border-border-default rounded px-4 py-2 text-body-md placeholder:text-text-tertiary focus:border-primary" placeholder="e.g., Hospital Billing Integration" type="text"/>
+</div>
+<div class="space-y-3">
+<label class="font-label-sm text-text-secondary uppercase tracking-wider">Permissions Scope</label>
+<div class="space-y-2">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-4 h-4 rounded border-border-default bg-surface-base text-primary focus:ring-0 focus:ring-offset-0" type="checkbox"/>
+<span class="font-body-md text-text-primary group-hover:text-primary transition-colors">Tickets: Read/Write</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-4 h-4 rounded border-border-default bg-surface-base text-primary focus:ring-0 focus:ring-offset-0" type="checkbox"/>
+<span class="font-body-md text-text-primary group-hover:text-primary transition-colors">Users: Read-only</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-4 h-4 rounded border-border-default bg-surface-base text-primary focus:ring-0 focus:ring-offset-0" type="checkbox"/>
+<span class="font-body-md text-text-primary group-hover:text-primary transition-colors">Reports: Access</span>
+</label>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-sm text-text-secondary uppercase tracking-wider">Expiration Settings</label>
+<select class="w-full bg-surface-base border border-border-default rounded px-4 py-2 text-body-md appearance-none">
+<option>30 days</option>
+<option>90 days</option>
+<option>1 year</option>
+<option>Never</option>
+</select>
+</div>
+<div class="p-4 bg-status-progress/10 border border-status-progress/20 rounded flex gap-3">
+<span class="material-symbols-outlined text-status-progress">warning</span>
+<p class="text-body-sm text-text-secondary">For security reasons, this key will only be shown once. Please copy and store it securely.</p>
+</div>
+</div>
+<div class="p-4 bg-surface-container-low border-t border-border-subtle flex justify-end gap-3">
+<button class="px-4 py-2 text-text-secondary font-label-md hover:text-text-primary transition-colors" onclick="document.getElementById('api-key-modal').remove()">Cancel</button>
+<button class="px-6 py-2 bg-primary text-on-primary-container rounded font-label-md font-bold hover:opacity-90 active:scale-95 transition-all">Generate Key</button>
+</div>
+</div>
+</div></body></html>

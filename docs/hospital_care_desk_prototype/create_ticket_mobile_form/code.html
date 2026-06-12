@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>MedHelp Enterprise - Create Ticket</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#d87802",
+                    "surface-base": "#0B0C0F",
+                    "secondary-fixed-dim": "#c1c7cd",
+                    "inverse-primary": "#0059c6",
+                    "border-subtle": "#1E2128",
+                    "on-tertiary": "#4d2700",
+                    "on-secondary-fixed": "#161c21",
+                    "inverse-on-surface": "#303034",
+                    "surface-container-low": "#1b1b1f",
+                    "on-tertiary-fixed": "#2e1500",
+                    "on-primary-fixed": "#001a43",
+                    "tertiary-fixed-dim": "#ffb77b",
+                    "on-surface": "#e3e2e6",
+                    "inverse-surface": "#e3e2e6",
+                    "surface-variant": "#343538",
+                    "surface-container": "#1f1f23",
+                    "status-hold": "#A855F7",
+                    "primary-container": "#528dff",
+                    "surface": "#121316",
+                    "background": "#121316",
+                    "tertiary-fixed": "#ffdcc2",
+                    "primary": "#afc6ff",
+                    "text-primary": "#E8EAED",
+                    "surface-container-high": "#292a2d",
+                    "surface-elevated": "#1C1F26",
+                    "surface-container-lowest": "#0d0e11",
+                    "on-tertiary-fixed-variant": "#6d3a00",
+                    "surface-dim": "#121316",
+                    "on-error": "#690005",
+                    "secondary": "#c1c7cd",
+                    "secondary-container": "#41474d",
+                    "on-surface-variant": "#c2c6d6",
+                    "status-progress": "#F59E0B",
+                    "on-primary-fixed-variant": "#004398",
+                    "primary-fixed": "#d9e2ff",
+                    "on-secondary": "#2b3136",
+                    "error-container": "#93000a",
+                    "on-error-container": "#ffdad6",
+                    "on-tertiary-container": "#432100",
+                    "on-secondary-fixed-variant": "#41474d",
+                    "surface-bright": "#38393c",
+                    "status-closed": "#6B7280",
+                    "error": "#ffb4ab",
+                    "text-tertiary": "#5F6368",
+                    "on-primary-container": "#00275f",
+                    "text-secondary": "#9AA0A6",
+                    "outline": "#8c909f",
+                    "on-secondary-container": "#b0b6bc",
+                    "surface-container-highest": "#343538",
+                    "status-critical": "#EF4444",
+                    "status-open": "#4F8CFF",
+                    "secondary-fixed": "#dde3e9",
+                    "tertiary": "#ffb77b",
+                    "primary-fixed-dim": "#afc6ff",
+                    "on-primary": "#002d6c",
+                    "on-background": "#e3e2e6",
+                    "surface-tint": "#afc6ff",
+                    "status-resolved": "#22C55E",
+                    "border-default": "#2A2E36",
+                    "outline-variant": "#424753"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "density-compact": "8px",
+                    "gutter": "16px",
+                    "density-comfortable": "16px",
+                    "container-padding": "24px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "data-tabular": ["JetBrains Mono"],
+                    "body-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["JetBrains Mono"],
+                    "label-md": ["JetBrains Mono"],
+                    "headline-sm": ["Inter"],
+                    "body-lg": ["Inter"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: #0B0C0F;
+            color: #E8EAED;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #4F8CFF !important;
+            box-shadow: none !important;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0B0C0F;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #1E2128;
+            border-radius: 10px;
+        }
+        .form-gradient {
+            background: linear-gradient(180deg, rgba(20, 22, 27, 0) 0%, rgba(11, 12, 15, 1) 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex flex-col min-h-screen">
+<!-- Top App Bar (Task-Focused: No SideNav/BottomNav for Modal flow) -->
+<header class="bg-surface-container fixed top-0 w-full z-50 flex items-center justify-between h-16 px-gutter border-b border-border-subtle">
+<div class="flex items-center gap-4">
+<button aria-label="Close" class="p-2 -ml-2 rounded-full hover:bg-surface-variant transition-colors active:opacity-80">
+<span class="material-symbols-outlined text-on-surface">close</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm font-semibold text-primary">New Ticket</h1>
+</div>
+<div class="flex items-center">
+<span class="font-label-md text-label-md text-text-secondary">Draft Saved</span>
+</div>
+</header>
+<!-- Main Content Canvas (Full-Screen Form) -->
+<main class="flex-grow pt-16 pb-32 px-gutter bg-surface-base">
+<div class="max-w-md mx-auto py-container-padding space-y-6">
+<!-- Context Banner -->
+<div class="bg-surface-elevated border border-border-default p-4 rounded-lg flex items-start gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                    Please provide detailed clinical context. Mandatory fields are marked with an asterisk (*).
+                </p>
+</div>
+<form class="space-y-6" id="ticketForm">
+<!-- Requester Section -->
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-text-secondary uppercase tracking-wider">Requester *</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary text-sm">person</span>
+<input class="w-full bg-surface-base border border-border-default rounded-lg py-3 pl-10 pr-4 font-body-md text-body-md text-on-surface focus:ring-0 transition-all" placeholder="e.g. Dr. Sarah Chen" required="" type="text"/>
+</div>
+</div>
+<!-- Subject Section -->
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-text-secondary uppercase tracking-wider">Subject *</label>
+<input class="w-full bg-surface-base border border-border-default rounded-lg py-3 px-4 font-body-md text-body-md text-on-surface focus:ring-0 transition-all" placeholder="Short summary of the issue" required="" type="text"/>
+</div>
+<!-- Department Selector -->
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-text-secondary uppercase tracking-wider">Department</label>
+<div class="relative">
+<select class="w-full bg-surface-base border border-border-default rounded-lg py-3 px-4 font-body-md text-body-md text-on-surface appearance-none focus:ring-0 transition-all">
+<option>Cardiology</option>
+<option>Neurology</option>
+<option>Emergency Room</option>
+<option>Radiology</option>
+<option>Internal IT</option>
+<option selected="">General Support</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-text-secondary pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Priority Selector (Mobile Optimized Chips) -->
+<div class="space-y-3">
+<label class="block font-label-md text-label-md text-text-secondary uppercase tracking-wider">Priority Level</label>
+<div class="grid grid-cols-4 gap-2">
+<button class="priority-btn flex flex-col items-center justify-center p-3 rounded-lg border border-border-default bg-surface-elevated transition-all active:scale-95" data-priority="low" type="button">
+<span class="material-symbols-outlined text-status-closed text-xl mb-1">low_priority</span>
+<span class="font-label-sm text-label-sm">Low</span>
+</button>
+<button class="priority-btn flex flex-col items-center justify-center p-3 rounded-lg border border-border-default bg-surface-elevated transition-all active:scale-95 border-status-open" data-priority="normal" type="button">
+<span class="material-symbols-outlined text-status-open text-xl mb-1" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-sm text-label-sm">Normal</span>
+</button>
+<button class="priority-btn flex flex-col items-center justify-center p-3 rounded-lg border border-border-default bg-surface-elevated transition-all active:scale-95" data-priority="high" type="button">
+<span class="material-symbols-outlined text-status-progress text-xl mb-1">warning</span>
+<span class="font-label-sm text-label-sm">High</span>
+</button>
+<button class="priority-btn flex flex-col items-center justify-center p-3 rounded-lg border border-border-default bg-surface-elevated transition-all active:scale-95" data-priority="urgent" type="button">
+<span class="material-symbols-outlined text-status-critical text-xl mb-1">emergency</span>
+<span class="font-label-sm text-label-sm">Urgent</span>
+</button>
+</div>
+</div>
+<!-- Description Section -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="block font-label-md text-label-md text-text-secondary uppercase tracking-wider">Description *</label>
+<button class="text-primary font-label-md text-label-md hover:underline flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-sm">attach_file</span> Attach
+                        </button>
+</div>
+<textarea class="w-full bg-surface-base border border-border-default rounded-lg py-3 px-4 font-body-md text-body-md text-on-surface focus:ring-0 transition-all resize-none custom-scrollbar" placeholder="Describe the clinical or technical issue in detail..." required="" rows="6"></textarea>
+</div>
+<!-- Attachment Preview (Hidden by default) -->
+<div class="flex items-center gap-3 p-3 bg-surface-container rounded-lg border border-border-subtle">
+<div class="w-10 h-10 bg-surface-variant flex items-center justify-center rounded">
+<span class="material-symbols-outlined text-text-secondary">description</span>
+</div>
+<div class="flex-grow">
+<p class="font-body-sm text-body-sm text-on-surface font-medium">patient_log_04.pdf</p>
+<p class="font-label-sm text-label-sm text-text-secondary">1.2 MB</p>
+</div>
+<button class="p-1 text-text-secondary hover:text-status-critical" type="button">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</form>
+</div>
+</main>
+<!-- Sticky Bottom Submission Area -->
+<footer class="fixed bottom-0 w-full bg-surface-container border-t border-border-subtle p-gutter pb-safe flex flex-col gap-3 z-50">
+<div class="flex items-center gap-3">
+<button class="flex-1 bg-surface-elevated border border-border-default text-text-primary py-4 rounded-lg font-headline-sm text-body-lg font-semibold active:scale-95 transition-transform" type="button">
+                Cancel
+            </button>
+<button class="flex-[2] bg-primary-container text-on-primary-container py-4 rounded-lg font-headline-sm text-body-lg font-extrabold active:scale-95 transition-transform flex items-center justify-center gap-2" form="ticketForm" type="submit">
+                Create Ticket
+                <span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</footer>
+<!-- Success Feedback Overlay (Hidden Initially) -->
+<div class="fixed inset-0 bg-surface-base/95 backdrop-blur-sm z-[100] flex flex-col items-center justify-center p-gutter transition-opacity duration-300 pointer-events-none opacity-0" id="successOverlay">
+<div class="bg-surface-elevated border border-border-default w-full max-w-xs p-8 rounded-2xl flex flex-col items-center text-center space-y-6">
+<div class="w-16 h-16 bg-status-resolved/20 text-status-resolved rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Ticket Created</h3>
+<p class="font-body-md text-body-md text-text-secondary">Reference #HD-8842 has been logged successfully.</p>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container py-3 rounded-lg font-body-md font-bold" onclick="location.reload()">
+                Return to Dashboard
+            </button>
+</div>
+</div>
+<script>
+        // Micro-interactions for priority selection
+        const priorityBtns = document.querySelectorAll('.priority-btn');
+        priorityBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                priorityBtns.forEach(b => {
+                    b.classList.remove('border-status-open', 'border-status-progress', 'border-status-critical', 'border-status-closed', 'ring-1', 'ring-primary/50');
+                    b.querySelector('.material-symbols-outlined').style.fontVariationSettings = "'FILL' 0";
+                });
+                
+                const type = btn.getAttribute('data-priority');
+                const colorMap = {
+                    'low': 'border-status-closed',
+                    'normal': 'border-status-open',
+                    'high': 'border-status-progress',
+                    'urgent': 'border-status-critical'
+                };
+                
+                btn.classList.add(colorMap[type], 'ring-1', 'ring-primary/20');
+                btn.querySelector('.material-symbols-outlined').style.fontVariationSettings = "'FILL' 1";
+            });
+        });
+
+        // Form submission animation
+        const form = document.getElementById('ticketForm');
+        const overlay = document.getElementById('successOverlay');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Simulate API call
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            submitBtn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span> Processing...';
+            submitBtn.disabled = true;
+
+            setTimeout(() => {
+                overlay.classList.remove('opacity-0', 'pointer-events-none');
+                overlay.classList.add('opacity-100');
+            }, 1200);
+        });
+
+        // Auto-resize textarea logic
+        const textarea = document.querySelector('textarea');
+        textarea.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+        });
+    </script>
+</body></html>

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>MedHelp Enterprise - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#d87802",
+                    "surface-base": "#0B0C0F",
+                    "secondary-fixed-dim": "#c1c7cd",
+                    "inverse-primary": "#0059c6",
+                    "border-subtle": "#1E2128",
+                    "on-tertiary": "#4d2700",
+                    "on-secondary-fixed": "#161c21",
+                    "inverse-on-surface": "#303034",
+                    "surface-container-low": "#1b1b1f",
+                    "on-tertiary-fixed": "#2e1500",
+                    "on-primary-fixed": "#001a43",
+                    "tertiary-fixed-dim": "#ffb77b",
+                    "on-surface": "#e3e2e6",
+                    "inverse-surface": "#e3e2e6",
+                    "surface-variant": "#343538",
+                    "surface-container": "#1f1f23",
+                    "status-hold": "#A855F7",
+                    "primary-container": "#528dff",
+                    "surface": "#121316",
+                    "background": "#121316",
+                    "tertiary-fixed": "#ffdcc2",
+                    "primary": "#afc6ff",
+                    "text-primary": "#E8EAED",
+                    "surface-container-high": "#292a2d",
+                    "surface-elevated": "#1C1F26",
+                    "surface-container-lowest": "#0d0e11",
+                    "on-tertiary-fixed-variant": "#6d3a00",
+                    "surface-dim": "#121316",
+                    "on-error": "#690005",
+                    "secondary": "#c1c7cd",
+                    "secondary-container": "#41474d",
+                    "on-surface-variant": "#c2c6d6",
+                    "status-progress": "#F59E0B",
+                    "on-primary-fixed-variant": "#004398",
+                    "primary-fixed": "#d9e2ff",
+                    "on-secondary": "#2b3136",
+                    "error-container": "#93000a",
+                    "on-error-container": "#ffdad6",
+                    "on-tertiary-container": "#432100",
+                    "on-secondary-fixed-variant": "#41474d",
+                    "surface-bright": "#38393c",
+                    "status-closed": "#6B7280",
+                    "error": "#ffb4ab",
+                    "text-tertiary": "#5F6368",
+                    "on-primary-container": "#00275f",
+                    "text-secondary": "#9AA0A6",
+                    "outline": "#8c909f",
+                    "on-secondary-container": "#b0b6bc",
+                    "surface-container-highest": "#343538",
+                    "status-critical": "#EF4444",
+                    "status-open": "#4F8CFF",
+                    "secondary-fixed": "#dde3e9",
+                    "tertiary": "#ffb77b",
+                    "primary-fixed-dim": "#afc6ff",
+                    "on-primary": "#002d6c",
+                    "on-background": "#e3e2e6",
+                    "surface-tint": "#afc6ff",
+                    "status-resolved": "#22C55E",
+                    "border-default": "#2A2E36",
+                    "outline-variant": "#424753"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "density-compact": "8px",
+                    "gutter": "16px",
+                    "density-comfortable": "16px",
+                    "container-padding": "24px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "data-tabular": ["JetBrains Mono"],
+                    "body-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["JetBrains Mono"],
+                    "label-md": ["JetBrains Mono"],
+                    "headline-sm": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "data-tabular": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["10px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #0B0C0F;
+            color: #E8EAED;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .canvas-bg {
+            background: radial-gradient(circle at 50% 0%, #14161B 0%, #0B0C0F 100%);
+        }
+        .chart-grid {
+            background-image: linear-gradient(#1E2128 1px, transparent 1px), linear-gradient(90deg, #1E2128 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .safe-area-bottom {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface-container border-b border-border-subtle flex items-center justify-between h-16 px-gutter">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">menu</span>
+<span class="font-headline-sm text-headline-sm font-semibold text-primary">MedHelp Enterprise</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-border-default overflow-hidden">
+<img alt="Admin User Profile" class="w-full h-full object-cover" data-alt="A professional headshot avatar for a hospital administrator software user, rendered in a clean, modern illustration style with soft gradients. The character has a composed expression, short dark hair, and is wearing a dark business casual suit. The background is a solid, neutral gray tone to maintain the corporate minimalist aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCNJkNPHG5Nd47PJ3adC4223An3azJrk9XU598LSxEBFjDcC1wGVq1j-8QViJ0VAFHtA0rMLeQYiiYk7S5CBJzFsWIYqSooXj8vB7ILjkXLKiIHL2vIEqAzmHUB1QQAGg8eFHVY3V38D0Bw_wk9Ta-WGqZk2mnKgsrKSkYYUWivjmROg6ya3IlHbZfPypfuq8NYITGjdGtV8QRNqMSQScowH_vlaIt8r7R3TIZlL6KHYkRB981otB8cAvnXYZ5By8h2zEoqVWXplM"/>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 mt-16 pb-24 px-4 pt-6 space-y-6 overflow-y-auto canvas-bg">
+<!-- Welcome Header -->
+<div class="space-y-1">
+<h1 class="font-headline-md text-headline-md text-on-surface">Systems Overview</h1>
+<p class="font-body-sm text-body-sm text-text-secondary">Enterprise Health: Optimal</p>
+</div>
+<!-- 2x2 Summary Grid -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-elevated border border-border-default p-4 rounded-lg flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-primary text-xl">confirmation_number</span>
+<span class="font-label-sm text-label-sm text-status-open bg-status-open/10 px-2 py-0.5 rounded-full">Active</span>
+</div>
+<div class="mt-2">
+<p class="font-label-sm text-label-sm text-text-secondary">Open Tickets</p>
+<p class="font-display-lg text-display-lg mt-1">124</p>
+</div>
+</div>
+<div class="bg-surface-elevated border border-border-default p-4 rounded-lg flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-status-critical text-xl">warning</span>
+<span class="font-label-sm text-label-sm text-status-critical bg-status-critical/10 px-2 py-0.5 rounded-full">+12%</span>
+</div>
+<div class="mt-2">
+<p class="font-label-sm text-label-sm text-text-secondary">Critical Incidents</p>
+<p class="font-display-lg text-display-lg mt-1">08</p>
+</div>
+</div>
+<div class="bg-surface-elevated border border-border-default p-4 rounded-lg flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-status-resolved text-xl">task_alt</span>
+<span class="font-label-sm text-label-sm text-text-secondary">98.2%</span>
+</div>
+<div class="mt-2">
+<p class="font-label-sm text-label-sm text-text-secondary">SLA Compliance</p>
+<p class="font-display-lg text-display-lg mt-1">Good</p>
+</div>
+</div>
+<div class="bg-surface-elevated border border-border-default p-4 rounded-lg flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-tertiary text-xl">avg_pace</span>
+<span class="font-label-sm text-label-sm text-text-secondary">-2m</span>
+</div>
+<div class="mt-2">
+<p class="font-label-sm text-label-sm text-text-secondary">Avg Response</p>
+<p class="font-display-lg text-display-lg mt-1">14m</p>
+</div>
+</div>
+</div>
+<!-- Ticket Volume Chart (Simplified Mobile) -->
+<section class="bg-surface-elevated border border-border-default rounded-lg p-5">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-headline-sm text-headline-sm">Ticket Volume</h2>
+<div class="flex items-center gap-2 text-text-secondary font-label-sm text-label-sm">
+<span>24H</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+</div>
+<div class="relative h-40 w-full chart-grid border-b border-l border-border-subtle">
+<!-- Simplified Vector Path for Chart -->
+<svg class="absolute bottom-0 w-full h-full preserve-3d" viewbox="0 0 400 100">
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#4F8CFF" stop-opacity="0.5"></stop>
+<stop offset="100%" stop-color="#4F8CFF" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,80 Q40,40 80,60 T160,30 T240,70 T320,20 T400,50 L400,100 L0,100 Z" fill="url(#chartGradient)"></path>
+<path d="M0,80 Q40,40 80,60 T160,30 T240,70 T320,20 T400,50" fill="none" stroke="#4F8CFF" stroke-width="2"></path>
+<!-- Current Pointer -->
+<circle cx="320" cy="20" fill="#4F8CFF" r="4"></circle>
+</svg>
+</div>
+<div class="flex justify-between mt-3 font-label-sm text-label-sm text-text-tertiary">
+<span>00:00</span>
+<span>06:00</span>
+<span>12:00</span>
+<span>18:00</span>
+</div>
+</section>
+<!-- Department Overview (Vertical Stack) -->
+<section class="space-y-4">
+<h2 class="font-headline-sm text-headline-sm px-1">Department Load</h2>
+<div class="space-y-3">
+<!-- Radiology -->
+<div class="bg-surface-elevated border border-border-default p-4 rounded-lg">
+<div class="flex justify-between items-center mb-3">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm">radiology</span>
+</div>
+<span class="font-body-md text-body-md font-semibold">Radiology IT</span>
+</div>
+<span class="font-label-md text-label-md text-status-critical">High</span>
+</div>
+<div class="w-full bg-border-subtle h-1.5 rounded-full overflow-hidden">
+<div class="bg-status-critical h-full" style="width: 85%"></div>
+</div>
+<div class="flex justify-between mt-2 font-label-sm text-label-sm text-text-secondary">
+<span>42 Active Tickets</span>
+<span>SLA: 92%</span>
+</div>
+</div>
+<!-- Cardiology -->
+<div class="bg-surface-elevated border border-border-default p-4 rounded-lg">
+<div class="flex justify-between items-center mb-3">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-status-resolved/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-status-resolved text-sm">cardiology</span>
+</div>
+<span class="font-body-md text-body-md font-semibold">Cardiology</span>
+</div>
+<span class="font-label-md text-label-md text-status-resolved">Optimal</span>
+</div>
+<div class="w-full bg-border-subtle h-1.5 rounded-full overflow-hidden">
+<div class="bg-status-resolved h-full" style="width: 25%"></div>
+</div>
+<div class="flex justify-between mt-2 font-label-sm text-label-sm text-text-secondary">
+<span>12 Active Tickets</span>
+<span>SLA: 99%</span>
+</div>
+</div>
+<!-- Emergency -->
+<div class="bg-surface-elevated border border-border-default p-4 rounded-lg">
+<div class="flex justify-between items-center mb-3">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-status-progress/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-status-progress text-sm">emergency</span>
+</div>
+<span class="font-body-md text-body-md font-semibold">Emergency Sys</span>
+</div>
+<span class="font-label-md text-label-md text-status-progress">Moderate</span>
+</div>
+<div class="w-full bg-border-subtle h-1.5 rounded-full overflow-hidden">
+<div class="bg-status-progress h-full" style="width: 55%"></div>
+</div>
+<div class="flex justify-between mt-2 font-label-sm text-label-sm text-text-secondary">
+<span>28 Active Tickets</span>
+<span>SLA: 96%</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Activity (Vertical Stack) -->
+<section class="space-y-4">
+<h2 class="font-headline-sm text-headline-sm px-1">Recent Activity</h2>
+<div class="bg-surface-elevated border border-border-default rounded-lg divide-y divide-border-subtle">
+<div class="p-4 flex gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-status-critical">error</span>
+</div>
+<div class="space-y-1">
+<p class="font-body-md text-body-md"><span class="font-semibold">System Alert:</span> PACS Server Node 2 unresponsive</p>
+<p class="font-label-sm text-label-sm text-text-tertiary">2 mins ago • Radiology</p>
+</div>
+</div>
+<div class="p-4 flex gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary">person_add</span>
+</div>
+<div class="space-y-1">
+<p class="font-body-md text-body-md"><span class="font-semibold">Dr. Sarah Chen</span> submitted a new priority ticket</p>
+<p class="font-label-sm text-label-sm text-text-tertiary">14 mins ago • Cardiology</p>
+</div>
+</div>
+<div class="p-4 flex gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-status-resolved">check_circle</span>
+</div>
+<div class="space-y-1">
+<p class="font-body-md text-body-md"><span class="font-semibold">Ticket #8421</span> resolved by IT Staff</p>
+<p class="font-label-sm text-label-sm text-text-tertiary">1 hour ago • Support Desk</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface-container border-t border-border-subtle flex justify-around items-center h-16 pb-safe">
+<a class="flex flex-col items-center justify-center text-primary font-bold" href="#">
+<span class="material-symbols-outlined" data-weight="fill">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">confirmation_number</span>
+<span class="font-label-md text-label-md">Tickets</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Users</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-md text-label-md">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<!-- Floating Action Button (FAB) -->
+<button class="fixed right-6 bottom-20 w-14 h-14 bg-primary text-on-primary-container rounded-xl shadow-2xl flex items-center justify-center transition-transform active:scale-90 z-40">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'wght' 600;">add</span>
+</button>
+<script>
+        // Micro-interaction for clicking summary cards
+        document.querySelectorAll('.bg-surface-elevated').forEach(card => {
+            card.addEventListener('touchstart', function() {
+                this.classList.add('opacity-70');
+            });
+            card.addEventListener('touchend', function() {
+                this.classList.remove('opacity-70');
+            });
+        });
+
+        // Atmospheric Scroll Effect for TopAppBar
+        const main = document.querySelector('main');
+        const header = document.querySelector('header');
+        main.addEventListener('scroll', () => {
+            if (main.scrollTop > 10) {
+                header.classList.add('bg-surface-container/90', 'backdrop-blur-md');
+            } else {
+                header.classList.remove('bg-surface-container/90', 'backdrop-blur-md');
+            }
+        });
+    </script>
+</body></html>

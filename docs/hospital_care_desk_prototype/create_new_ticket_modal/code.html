@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for textarea */
+        textarea::-webkit-scrollbar {
+            width: 8px;
+        }
+        textarea::-webkit-scrollbar-track {
+            background: #0B0C0F;
+        }
+        textarea::-webkit-scrollbar-thumb {
+            background: #2A2E36;
+            border-radius: 4px;
+        }
+        .modal-overlay {
+            background: rgba(11, 12, 15, 0.85);
+            backdrop-filter: blur(4px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-error-container": "#ffdad6",
+                      "status-closed": "#6B7280",
+                      "text-secondary": "#9AA0A6",
+                      "secondary-fixed-dim": "#c1c7cd",
+                      "primary-container": "#528dff",
+                      "surface-elevated": "#1C1F26",
+                      "on-tertiary-fixed-variant": "#6d3a00",
+                      "tertiary-container": "#d87802",
+                      "surface-variant": "#343538",
+                      "on-tertiary-container": "#432100",
+                      "status-open": "#4F8CFF",
+                      "on-surface": "#e3e2e6",
+                      "surface-base": "#0B0C0F",
+                      "surface-container-low": "#1b1b1f",
+                      "status-critical": "#EF4444",
+                      "on-primary": "#002d6c",
+                      "inverse-primary": "#0059c6",
+                      "surface-container": "#1f1f23",
+                      "text-primary": "#E8EAED",
+                      "outline": "#8c909f",
+                      "on-primary-fixed-variant": "#004398",
+                      "outline-variant": "#424753",
+                      "border-subtle": "#1E2128",
+                      "tertiary": "#ffb77b",
+                      "status-resolved": "#22C55E",
+                      "on-error": "#690005",
+                      "inverse-on-surface": "#303034",
+                      "surface": "#121316",
+                      "on-surface-variant": "#c2c6d6",
+                      "error-container": "#93000a",
+                      "surface-container-lowest": "#0d0e11",
+                      "text-tertiary": "#5F6368",
+                      "border-default": "#2A2E36",
+                      "on-tertiary-fixed": "#2e1500",
+                      "primary": "#afc6ff",
+                      "status-progress": "#F59E0B",
+                      "secondary-fixed": "#dde3e9",
+                      "on-primary-fixed": "#001a43",
+                      "background": "#121316",
+                      "surface-dim": "#121316",
+                      "on-secondary-fixed-variant": "#41474d",
+                      "surface-bright": "#38393c",
+                      "on-tertiary": "#4d2700",
+                      "secondary-container": "#41474d",
+                      "tertiary-fixed": "#ffdcc2",
+                      "surface-tint": "#afc6ff",
+                      "on-primary-container": "#00275f",
+                      "surface-container-highest": "#343538",
+                      "status-hold": "#A855F7",
+                      "inverse-surface": "#e3e2e6",
+                      "error": "#ffb4ab",
+                      "on-secondary": "#2b3136",
+                      "on-secondary-fixed": "#161c21",
+                      "on-secondary-container": "#b0b6bc",
+                      "tertiary-fixed-dim": "#ffb77b",
+                      "surface-container-high": "#292a2d",
+                      "secondary": "#c1c7cd",
+                      "primary-fixed-dim": "#afc6ff",
+                      "on-background": "#e3e2e6",
+                      "primary-fixed": "#d9e2ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "density-comfortable": "16px",
+                      "density-compact": "8px",
+                      "container-padding": "24px",
+                      "gutter": "16px",
+                      "unit": "4px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Inter"],
+                      "label-sm": ["JetBrains Mono"],
+                      "label-md": ["JetBrains Mono"],
+                      "body-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "data-tabular": ["JetBrains Mono"],
+                      "headline-sm": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "label-sm": ["10px", {"lineHeight": "14px", "fontWeight": "500"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                      "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "data-tabular": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-surface-base min-h-screen flex items-center justify-center p-4">
+<!-- Modal Backdrop -->
+<div class="modal-overlay fixed inset-0 z-40"></div>
+<!-- Create Ticket Modal Container -->
+<div class="relative z-50 w-full max-w-[640px] bg-surface-elevated border border-border-default overflow-hidden flex flex-col max-h-[921px]">
+<!-- Modal Header -->
+<div class="px-container-padding py-density-comfortable border-b border-border-subtle bg-surface flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Create New Ticket</h2>
+<button class="text-text-secondary hover:text-text-primary transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Scrollable Form Content -->
+<div class="overflow-y-auto px-container-padding py-density-comfortable space-y-6">
+<!-- Requester (Auto-filled) -->
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-text-secondary">Requester</label>
+<div class="flex items-center gap-3 p-3 bg-surface-base border border-border-default rounded-lg">
+<img alt="Requester Avatar" class="w-8 h-8 rounded-full bg-surface-container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyIvp4oxoOcb8mM55WvYKezjdPq08LXJxHEC44SphM6QHNcCgwwRayb_cLvysudCxF3yzm3PPXD_Qm5lV00Skm3RIln7b9TkUXtO2MPUJbzHC9gOWa83IZx8v1DxY8zP2TRRUknFKUbnIiFspoHI9jAbluQ5xXuCtgD2QTxSEf7co90qGdU40PRnr6V05T6OYjKOy_I2LmFlRHISbBtC_xl97XF5N3smfcOdl0bdsRbaVl1rZ8t2Xh3O4bpVkDy3sp2gDcv9cYKsE"/>
+<div>
+<p class="font-body-md text-body-md text-text-primary">Administrator</p>
+<p class="font-label-sm text-label-sm text-text-secondary">admin@medhelp-enterprise.com</p>
+</div>
+<button class="ml-auto text-primary hover:bg-surface-container-high p-1 rounded transition-all">
+<span class="material-symbols-outlined text-[18px]">search</span>
+</button>
+</div>
+</div>
+<!-- Subject -->
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-text-secondary" for="subject">Subject</label>
+<input class="w-full bg-surface-base border border-border-default rounded-lg px-4 py-3 text-text-primary font-body-md focus:outline-none focus:border-primary transition-colors placeholder:text-text-tertiary" id="subject" placeholder="Brief summary of the issue..." type="text"/>
+</div>
+<!-- Department & Category Row -->
+<div class="grid grid-cols-2 gap-gutter">
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-text-secondary">Department</label>
+<div class="relative group">
+<select class="w-full appearance-none bg-surface-base border border-border-default rounded-lg pl-10 pr-10 py-3 text-text-primary font-body-md focus:outline-none focus:border-primary cursor-pointer transition-colors">
+<option>Clinical IT</option>
+<option>Radiology Support</option>
+<option>Hardware Ops</option>
+<option>Software Licensing</option>
+</select>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary">domain</span>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-text-tertiary group-focus-within:rotate-180 transition-transform">expand_more</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-text-secondary">Category</label>
+<div class="relative group">
+<select class="w-full appearance-none bg-surface-base border border-border-default rounded-lg px-4 pr-10 py-3 text-text-primary font-body-md focus:outline-none focus:border-primary cursor-pointer transition-colors">
+<option>Technical Issue</option>
+<option>Service Request</option>
+<option>Access Request</option>
+<option>Consultation</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-text-tertiary group-focus-within:rotate-180 transition-transform">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Description with Rich Text Toolbar -->
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-text-secondary">Description</label>
+<div class="border border-border-default rounded-lg bg-surface-base overflow-hidden">
+<div class="flex items-center gap-1 p-2 border-b border-border-subtle bg-surface-container-low">
+<button class="p-1 hover:bg-surface-elevated rounded text-text-secondary hover:text-text-primary"><span class="material-symbols-outlined text-[20px]">format_bold</span></button>
+<button class="p-1 hover:bg-surface-elevated rounded text-text-secondary hover:text-text-primary"><span class="material-symbols-outlined text-[20px]">format_italic</span></button>
+<button class="p-1 hover:bg-surface-elevated rounded text-text-secondary hover:text-text-primary"><span class="material-symbols-outlined text-[20px]">format_list_bulleted</span></button>
+<div class="w-[1px] h-4 bg-border-subtle mx-1"></div>
+<button class="p-1 hover:bg-surface-elevated rounded text-text-secondary hover:text-text-primary"><span class="material-symbols-outlined text-[20px]">link</span></button>
+<button class="p-1 hover:bg-surface-elevated rounded text-text-secondary hover:text-text-primary"><span class="material-symbols-outlined text-[20px]">image</span></button>
+<button class="p-1 hover:bg-surface-elevated rounded text-text-secondary hover:text-text-primary"><span class="material-symbols-outlined text-[20px]">code</span></button>
+</div>
+<textarea class="w-full min-h-[140px] bg-transparent border-none p-4 text-text-primary font-body-md focus:ring-0 placeholder:text-text-tertiary resize-none" placeholder="Describe the problem in detail..."></textarea>
+</div>
+</div>
+<!-- Priority Radio Group -->
+<div class="space-y-3">
+<label class="font-label-md text-label-md text-text-secondary uppercase tracking-wider">Priority Level</label>
+<div class="flex gap-4">
+<label class="flex-1 cursor-pointer group">
+<input checked="" class="hidden peer" name="priority" type="radio"/>
+<div class="flex flex-col items-center justify-center p-3 border border-border-default rounded bg-surface transition-all peer-checked:border-status-critical peer-checked:bg-status-critical/10">
+<span class="w-2.5 h-2.5 rounded-full bg-status-critical mb-2"></span>
+<span class="font-label-sm text-label-sm text-text-secondary peer-checked:text-status-critical">Critical</span>
+</div>
+</label>
+<label class="flex-1 cursor-pointer group">
+<input class="hidden peer" name="priority" type="radio"/>
+<div class="flex flex-col items-center justify-center p-3 border border-border-default rounded bg-surface transition-all peer-checked:border-status-progress peer-checked:bg-status-progress/10">
+<span class="w-2.5 h-2.5 rounded-full bg-status-progress mb-2"></span>
+<span class="font-label-sm text-label-sm text-text-secondary">High</span>
+</div>
+</label>
+<label class="flex-1 cursor-pointer group">
+<input class="hidden peer" name="priority" type="radio"/>
+<div class="flex flex-col items-center justify-center p-3 border border-border-default rounded bg-surface transition-all peer-checked:border-status-open peer-checked:bg-status-open/10">
+<span class="w-2.5 h-2.5 rounded-full bg-status-open mb-2"></span>
+<span class="font-label-sm text-label-sm text-text-secondary">Medium</span>
+</div>
+</label>
+<label class="flex-1 cursor-pointer group">
+<input class="hidden peer" name="priority" type="radio"/>
+<div class="flex flex-col items-center justify-center p-3 border border-border-default rounded bg-surface transition-all peer-checked:border-status-closed peer-checked:bg-status-closed/10">
+<span class="w-2.5 h-2.5 rounded-full bg-status-closed mb-2"></span>
+<span class="font-label-sm text-label-sm text-text-secondary">Low</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Attachments -->
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-text-secondary">Attachments</label>
+<div class="border-2 border-dashed border-border-default rounded-lg p-8 flex flex-col items-center justify-center bg-surface-base hover:bg-surface-container-low transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-text-tertiary text-[40px] mb-2">cloud_upload</span>
+<p class="font-body-md text-body-md text-text-primary">Click or drag and drop files to upload</p>
+<p class="font-label-sm text-label-sm text-text-tertiary mt-1">Maximum file size: 25MB (PNG, JPG, PDF, TXT)</p>
+</div>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="px-container-padding py-density-comfortable border-t border-border-subtle bg-surface flex justify-end items-center gap-4">
+<button class="px-6 py-2.5 font-body-md text-body-md text-text-secondary hover:text-text-primary hover:bg-surface-container-high transition-all rounded">
+                Cancel
+            </button>
+<button class="px-8 py-2.5 font-body-md text-body-md bg-[#4F8CFF] text-white font-semibold rounded hover:bg-opacity-90 active:scale-[0.98] transition-all">
+                Create Ticket
+            </button>
+</div>
+</div>
+<!-- Background Decoration for context -->
+<div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+<div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary-container/5 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-status-critical/5 rounded-full blur-[160px]"></div>
+</div>
+<script>
+        // Simple micro-interaction for drag and drop zone
+        const dropZone = document.querySelector('.border-dashed');
+        if (dropZone) {
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropZone.addEventListener(eventName, (e) => {
+                    e.preventDefault();
+                    dropZone.classList.add('border-primary', 'bg-primary-container/5');
+                });
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, (e) => {
+                    e.preventDefault();
+                    dropZone.classList.remove('border-primary', 'bg-primary-container/5');
+                });
+            });
+        }
+
+        // Close modal logic (visual only)
+        const closeBtn = document.querySelector('button .material-symbols-outlined:contains("close")');
+        if(closeBtn) {
+            closeBtn.closest('button').addEventListener('click', () => {
+                alert('Modal close action triggered');
+            });
+        }
+    </script>
+</body></html>

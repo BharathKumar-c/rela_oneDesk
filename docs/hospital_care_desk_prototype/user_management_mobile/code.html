@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>User Management | MedHelp Enterprise</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #0B0C0F;
+            color: #E8EAED;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .safe-area-top { padding-top: env(safe-area-inset-top); }
+        .safe-area-bottom { padding-bottom: env(safe-area-inset-bottom); }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#d87802",
+                        "surface-base": "#0B0C0F",
+                        "secondary-fixed-dim": "#c1c7cd",
+                        "inverse-primary": "#0059c6",
+                        "border-subtle": "#1E2128",
+                        "on-tertiary": "#4d2700",
+                        "on-secondary-fixed": "#161c21",
+                        "inverse-on-surface": "#303034",
+                        "surface-container-low": "#1b1b1f",
+                        "on-tertiary-fixed": "#2e1500",
+                        "on-primary-fixed": "#001a43",
+                        "tertiary-fixed-dim": "#ffb77b",
+                        "on-surface": "#e3e2e6",
+                        "inverse-surface": "#e3e2e6",
+                        "surface-variant": "#343538",
+                        "surface-container": "#1f1f23",
+                        "status-hold": "#A855F7",
+                        "primary-container": "#528dff",
+                        "surface": "#121316",
+                        "background": "#121316",
+                        "tertiary-fixed": "#ffdcc2",
+                        "primary": "#afc6ff",
+                        "text-primary": "#E8EAED",
+                        "surface-container-high": "#292a2d",
+                        "surface-elevated": "#1C1F26",
+                        "surface-container-lowest": "#0d0e11",
+                        "on-tertiary-fixed-variant": "#6d3a00",
+                        "surface-dim": "#121316",
+                        "on-error": "#690005",
+                        "secondary": "#c1c7cd",
+                        "secondary-container": "#41474d",
+                        "on-surface-variant": "#c2c6d6",
+                        "status-progress": "#F59E0B",
+                        "on-primary-fixed-variant": "#004398",
+                        "primary-fixed": "#d9e2ff",
+                        "on-secondary": "#2b3136",
+                        "error-container": "#93000a",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-container": "#432100",
+                        "on-secondary-fixed-variant": "#41474d",
+                        "surface-bright": "#38393c",
+                        "status-closed": "#6B7280",
+                        "error": "#ffb4ab",
+                        "text-tertiary": "#5F6368",
+                        "on-primary-container": "#00275f",
+                        "text-secondary": "#9AA0A6",
+                        "outline": "#8c909f",
+                        "on-secondary-container": "#b0b6bc",
+                        "surface-container-highest": "#343538",
+                        "status-critical": "#EF4444",
+                        "status-open": "#4F8CFF",
+                        "secondary-fixed": "#dde3e9",
+                        "tertiary": "#ffb77b",
+                        "primary-fixed-dim": "#afc6ff",
+                        "on-primary": "#002d6c",
+                        "on-background": "#e3e2e6",
+                        "surface-tint": "#afc6ff",
+                        "status-resolved": "#22C55E",
+                        "border-default": "#2A2E36",
+                        "outline-variant": "#424753"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "density-compact": "8px",
+                        "gutter": "16px",
+                        "density-comfortable": "16px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "data-tabular": ["JetBrains Mono"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["JetBrains Mono"],
+                        "label-md": ["JetBrains Mono"],
+                        "headline-sm": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "data-tabular": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["10px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface-container border-b border-border-subtle flex items-center justify-between h-16 px-gutter">
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-surface-variant transition-colors active:opacity-80 rounded-full">
+<span class="material-symbols-outlined text-primary">menu</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm font-semibold text-primary">MedHelp Enterprise</h1>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 hover:bg-surface-variant transition-colors active:opacity-80 rounded-full">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+</button>
+<img alt="Admin User Profile" class="w-8 h-8 rounded-full border border-border-subtle" data-alt="A professional headshot of a senior technology administrator for a medical enterprise. The lighting is crisp and cool, featuring a modern dark-themed laboratory background with subtle blue accent lights. The overall style is high-end corporate photography, emphasizing authority and technological precision with a clean, focused composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPxqm85nWIQ1-Yb1DIMAbL4NTu4LGUH68YT3XRkiClgjHEEmIJi6Ym8JUmyhz2XkHQU6ClHDPIubuiGCanu42FwUmoAuDOWnDOu2R_ixk4UHR2J8PoV-izipLp8434BDoLMXcZY0Macu7Iuf_dCQoZDzIwd1unbkDyZ9pE-0niHM8QVgwuC0M_C2LNaYk-zk2IChzHmjALHaJ4skr5qICbr-ZarLqQuAUNPF44ggYDRFfouvup7nPyDKwNVFzxzAgQf4lNWtSD4Ic"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-20 pb-20 px-4">
+<!-- Action Bar & Search -->
+<div class="mb-6 space-y-4">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Directory</h2>
+<p class="font-body-sm text-body-sm text-text-secondary">Managing 142 active employees</p>
+</div>
+<button class="bg-primary text-on-primary-container px-4 py-2 rounded-lg font-label-md flex items-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+<span>Add User</span>
+</button>
+</div>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary group-focus-within:text-primary transition-colors">filter_list</span>
+<input class="w-full bg-surface-base border border-border-default rounded-lg pl-10 pr-4 py-3 font-body-md focus:border-primary focus:ring-0 text-text-primary placeholder:text-text-secondary transition-all" placeholder="Search by name, role, or ID..." type="text"/>
+</div>
+<div class="flex gap-2 overflow-x-auto hide-scrollbar pb-1">
+<button class="px-4 py-1.5 rounded-full bg-surface-container-high text-primary border border-primary/20 text-label-md whitespace-nowrap">All Users</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-elevated text-text-secondary border border-border-subtle text-label-md whitespace-nowrap hover:bg-surface-variant">Medical Staff</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-elevated text-text-secondary border border-border-subtle text-label-md whitespace-nowrap hover:bg-surface-variant">Support</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-elevated text-text-secondary border border-border-subtle text-label-md whitespace-nowrap hover:bg-surface-variant">Admin</button>
+</div>
+</div>
+<!-- User Cards List -->
+<div class="space-y-4">
+<!-- Card 1 -->
+<div class="bg-surface-container border border-border-subtle rounded-xl p-4 flex flex-col gap-4 active:bg-surface-variant transition-colors">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Sarah Anderson" class="w-12 h-12 rounded-full object-cover border border-border-subtle" data-alt="A portrait of a confident female medical professional in a high-tech hospital environment. Soft ambient light from medical monitors illuminates her face with a subtle teal glow. The background is a clean, dark minimalist workspace, reflecting a modern corporate healthcare setting with high-end photographic quality and sharp focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvV-_QFTEtyf0zWDOjv0C87Qu9aRPrKZaQVn3cd_BzSwNSomCzlpmJfDzlpE1veTQ5lnQKib29RQFBayOlmlNFDKF8R_y-bJ1a-oi8vY-d6vdGu5Tc9e5wqoloBPvp3b0LCamQpL-h8eJ4zXKOG_8wd9a2In2anHV_9sLrDrBepZS_tMhK69t3T_p-qM3kymxBwhyG8GakNwKO-cP_bzOi9dZlty_wBseZV_O1rnXAYGXrytMdKnx0pKGe8yK8cbvCQzI0ZemGL2E"/>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-status-resolved rounded-full border-2 border-surface-container"></div>
+</div>
+<div>
+<h3 class="font-headline-sm text-[16px] text-text-primary">Sarah Anderson</h3>
+<p class="font-label-sm text-label-sm text-text-secondary uppercase tracking-wider">ID: MED-9042</p>
+</div>
+</div>
+<button class="p-1 text-text-secondary">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-0.5 rounded bg-primary/10 text-primary font-label-sm text-[10px] border border-primary/20">ADMINISTRATOR</span>
+<span class="px-2 py-0.5 rounded bg-surface-elevated text-text-secondary font-label-sm text-[10px] border border-border-subtle">CARDIOLOGY</span>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-2 border-t border-border-subtle/50">
+<div>
+<p class="font-label-sm text-text-secondary mb-0.5">Email</p>
+<p class="font-body-sm text-text-primary truncate">s.anderson@medhelp.org</p>
+</div>
+<div>
+<p class="font-label-sm text-text-secondary mb-0.5">Last Login</p>
+<p class="font-body-sm text-text-primary">2h ago</p>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container border border-border-subtle rounded-xl p-4 flex flex-col gap-4 active:bg-surface-variant transition-colors">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Marcus Knight" class="w-12 h-12 rounded-full object-cover border border-border-subtle" data-alt="A high-detail portrait of a male medical laboratory technician working in a dark-mode oriented healthcare facility. He is wearing a dark navy scrub, and the background shows blurred laboratory glass and blue LED lighting. The image captures a professional, focused mood with crisp details and cinematic lighting in a modern minimal style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWP2wC_XMzSsr_e2NZDeHaRyCF5VyhssoYj3hIFPv1JcRdclLtX0jLwHksEMsY3kKWwDb67iv4qnpWeUsAaApNeE9g1R4p3p_OidMxUAYPPFPRKlD4hObdyPnKbwvI5CoP_OfhCl59ZNFP3Aeohxn7SCHxhv_y8RNhyLWEPmMxDmrO2qlDFCtwX7fZDkaQNTniV_sJFi5drCF_pw3-3zdB7Ne3G1DvgbJdq5INcUmbvMuxM76cVztkuDX0-ym8hQIT7mnRhnWMDXg"/>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-status-progress rounded-full border-2 border-surface-container"></div>
+</div>
+<div>
+<h3 class="font-headline-sm text-[16px] text-text-primary">Marcus Knight</h3>
+<p class="font-label-sm text-label-sm text-text-secondary uppercase tracking-wider">ID: SUP-4211</p>
+</div>
+</div>
+<button class="p-1 text-text-secondary">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-0.5 rounded bg-secondary-container/30 text-secondary font-label-sm text-[10px] border border-secondary-container/50">SUPPORT STAFF</span>
+<span class="px-2 py-0.5 rounded bg-surface-elevated text-text-secondary font-label-sm text-[10px] border border-border-subtle">IT SERVICES</span>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-2 border-t border-border-subtle/50">
+<div>
+<p class="font-label-sm text-text-secondary mb-0.5">Email</p>
+<p class="font-body-sm text-text-primary truncate">m.knight@medhelp.org</p>
+</div>
+<div>
+<p class="font-label-sm text-text-secondary mb-0.5">Last Login</p>
+<p class="font-body-sm text-text-primary">Active now</p>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container border border-border-subtle rounded-xl p-4 flex flex-col gap-4 active:bg-surface-variant transition-colors opacity-80">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Jamie Lee" class="w-12 h-12 rounded-full object-cover border border-border-subtle" data-alt="A professional studio portrait of a non-binary healthcare coordinator. The lighting is high-contrast, coming from the side to create deep shadows and bright highlights, echoing a modern corporate noir aesthetic. The color palette is restricted to cool grays and deep blues, emphasizing a high-stakes professional administrative environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZYaRatztNi_zd1k6-f6m-Ula5pSgzQ8VhpoLaWvx_Yu5vpF6ZaMsLSgVA2IltS_cIsQ0KH1AlAIcPUUjEKJr187JNzl2JDRTdbhOhHFnni42-TVTbSfNcDH0WIQKeQjWSIiFi2d-YxACAjnpqhLsyRscpimWPg1UZbu0_TwTrYaXkaJfQ4DFL39CgEVl64B3xQ_ydI8SQJX0rV0ZvW6mpf7plMRoenBE_cxMVgFo089yycVDrq6vGDuW3iKwfZAKektk0KFBUwu4"/>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-status-closed rounded-full border-2 border-surface-container"></div>
+</div>
+<div>
+<h3 class="font-headline-sm text-[16px] text-text-primary">Jamie Lee</h3>
+<p class="font-label-sm text-label-sm text-text-secondary uppercase tracking-wider">ID: NUR-3109</p>
+</div>
+</div>
+<button class="p-1 text-text-secondary">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-0.5 rounded bg-tertiary-container/20 text-tertiary font-label-sm text-[10px] border border-tertiary-container/30">HOSPITAL STAFF</span>
+<span class="px-2 py-0.5 rounded bg-surface-elevated text-text-secondary font-label-sm text-[10px] border border-border-subtle">NEUROLOGY</span>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-2 border-t border-border-subtle/50">
+<div>
+<p class="font-label-sm text-text-secondary mb-0.5">Email</p>
+<p class="font-body-sm text-text-primary truncate">j.lee@medhelp.org</p>
+</div>
+<div>
+<p class="font-label-sm text-text-secondary mb-0.5">Last Login</p>
+<p class="font-body-sm text-text-primary">3d ago</p>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container border border-border-subtle rounded-xl p-4 flex flex-col gap-4 active:bg-surface-variant transition-colors">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="David Rivera" class="w-12 h-12 rounded-full object-cover border border-border-subtle" data-alt="A portrait of an elderly senior surgeon in a modern surgical lounge. The lighting is dramatic and moody, with a strong focus on the subject's face. The environment is dark and professional, with high-end architectural details in the background. The visual style is sharp, clean, and highly sophisticated corporate minimalism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnmm3t1VUSwGwl7MyKgONtpUPVT_oz0k5SV6l5zQF7lhzfkdjIAcnI8ihbY-Z2eVK9PiApMIoypb0ddA6_sFu4FruKDIm-nCj5TQCJDRNcQNlhGqC1mca_UruFya3PEQJ-96f7AgCTVVcY7Eg4xBGgC8epMTTUQ9OCMmAOOsxOz6ac0QYkCL-XQWD_0l6sSIKCm6kK4r6kPMqXWN9aHOp4-GP4unS3sweueX_mAgGwPRYXs694WYcY6Yo2TJcdW6ixc0DCTaXP3XE"/>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-status-resolved rounded-full border-2 border-surface-container"></div>
+</div>
+<div>
+<h3 class="font-headline-sm text-[16px] text-text-primary">David Rivera</h3>
+<p class="font-label-sm text-label-sm text-text-secondary uppercase tracking-wider">ID: SUR-0021</p>
+</div>
+</div>
+<button class="p-1 text-text-secondary">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-0.5 rounded bg-primary/10 text-primary font-label-sm text-[10px] border border-primary/20">DIRECTOR</span>
+<span class="px-2 py-0.5 rounded bg-surface-elevated text-text-secondary font-label-sm text-[10px] border border-border-subtle">SURGERY</span>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-2 border-t border-border-subtle/50">
+<div>
+<p class="font-label-sm text-text-secondary mb-0.5">Email</p>
+<p class="font-body-sm text-text-primary truncate">d.rivera@medhelp.org</p>
+</div>
+<div>
+<p class="font-label-sm text-text-secondary mb-0.5">Last Login</p>
+<p class="font-body-sm text-text-primary">12h ago</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Load More Button -->
+<div class="mt-8 mb-4">
+<button class="w-full py-4 border border-border-default rounded-xl font-label-md text-text-secondary hover:bg-surface-elevated transition-colors active:scale-[0.98]">
+                Load More Users (138 left)
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface-container border-t border-border-subtle flex justify-around items-center h-16 pb-safe">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">confirmation_number</span>
+<span class="font-label-md text-label-md">Tickets</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary font-bold active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-label-md text-label-md">Users</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-md text-label-md">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<!-- Floating Action Button (Contextual) -->
+<div class="fixed right-6 bottom-24 z-40">
+<button class="w-14 h-14 bg-primary-container text-on-primary-container rounded-full shadow-lg flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[32px]">filter_alt</span>
+</button>
+</div>
+<script>
+        // Micro-interactions for card states
+        document.querySelectorAll('.bg-surface-container').forEach(card => {
+            card.addEventListener('touchstart', () => {
+                card.classList.add('bg-surface-container-high');
+            });
+            card.addEventListener('touchend', () => {
+                card.classList.remove('bg-surface-container-high');
+            });
+        });
+
+        // Search bar focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('scale-[1.01]');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('scale-[1.01]');
+        });
+    </script>
+</body></html>

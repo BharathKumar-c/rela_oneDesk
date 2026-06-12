@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>MedHelp Enterprise - Tickets</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#d87802",
+                    "surface-base": "#0B0C0F",
+                    "secondary-fixed-dim": "#c1c7cd",
+                    "inverse-primary": "#0059c6",
+                    "border-subtle": "#1E2128",
+                    "on-tertiary": "#4d2700",
+                    "on-secondary-fixed": "#161c21",
+                    "inverse-on-surface": "#303034",
+                    "surface-container-low": "#1b1b1f",
+                    "on-tertiary-fixed": "#2e1500",
+                    "on-primary-fixed": "#001a43",
+                    "tertiary-fixed-dim": "#ffb77b",
+                    "on-surface": "#e3e2e6",
+                    "inverse-surface": "#e3e2e6",
+                    "surface-variant": "#343538",
+                    "surface-container": "#1f1f23",
+                    "status-hold": "#A855F7",
+                    "primary-container": "#528dff",
+                    "surface": "#121316",
+                    "background": "#121316",
+                    "tertiary-fixed": "#ffdcc2",
+                    "primary": "#afc6ff",
+                    "text-primary": "#E8EAED",
+                    "surface-container-high": "#292a2d",
+                    "surface-elevated": "#1C1F26",
+                    "surface-container-lowest": "#0d0e11",
+                    "on-tertiary-fixed-variant": "#6d3a00",
+                    "surface-dim": "#121316",
+                    "on-error": "#690005",
+                    "secondary": "#c1c7cd",
+                    "secondary-container": "#41474d",
+                    "on-surface-variant": "#c2c6d6",
+                    "status-progress": "#F59E0B",
+                    "on-primary-fixed-variant": "#004398",
+                    "primary-fixed": "#d9e2ff",
+                    "on-secondary": "#2b3136",
+                    "error-container": "#93000a",
+                    "on-error-container": "#ffdad6",
+                    "on-tertiary-container": "#432100",
+                    "on-secondary-fixed-variant": "#41474d",
+                    "surface-bright": "#38393c",
+                    "status-closed": "#6B7280",
+                    "error": "#ffb4ab",
+                    "text-tertiary": "#5F6368",
+                    "on-primary-container": "#00275f",
+                    "text-secondary": "#9AA0A6",
+                    "outline": "#8c909f",
+                    "on-secondary-container": "#b0b6bc",
+                    "surface-container-highest": "#343538",
+                    "status-critical": "#EF4444",
+                    "status-open": "#4F8CFF",
+                    "secondary-fixed": "#dde3e9",
+                    "tertiary": "#ffb77b",
+                    "primary-fixed-dim": "#afc6ff",
+                    "on-primary": "#002d6c",
+                    "on-background": "#e3e2e6",
+                    "surface-tint": "#afc6ff",
+                    "status-resolved": "#22C55E",
+                    "border-default": "#2A2E36",
+                    "outline-variant": "#424753"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "density-compact": "8px",
+                    "gutter": "16px",
+                    "density-comfortable": "16px",
+                    "container-padding": "24px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "data-tabular": ["JetBrains Mono"],
+                    "body-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["JetBrains Mono"],
+                    "label-md": ["JetBrains Mono"],
+                    "headline-sm": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "data-tabular": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["10px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0B0C0F;
+            color: #E8EAED;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-nav-pill {
+            position: relative;
+        }
+        .active-nav-pill::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 3px;
+            background-color: #4F8CFF;
+            border-radius: 99px;
+        }
+        .safe-bottom {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- Top AppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface-container border-b border-border-subtle flex items-center justify-between h-16 px-gutter">
+<div class="flex items-center gap-3">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-primary">menu</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm font-semibold text-primary">MedHelp Enterprise</h1>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-variant border border-outline-variant overflow-hidden">
+<img alt="Admin Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a hospital administrator in a dark mode corporate environment. The person is wearing a clean dark uniform with subtle blue accents. The background is a blurred office with soft blue and gray lighting, matching a high-end enterprise medical software aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOPmEPxi14U1hF9fTJRI8Klnxtv8WhYe0IYUmCISglPSP82DDEQdYxIxrNsL0jMI6n2wJ_Yfd78L2WMcOXUtr4NgCXVJtGTunkY0M8eWP7_bmLM0dOGE1C55HIyQnfrejfOGdZ1YE1349ssRn2FLZt8DMR7n2Q5BFSMuvY1auKvp0OOesWptXYgdGjq-wyMBuHmWlYioRJObugA1J6Gbc-nRNpY9A4tBi-Pgb-YcHzYc5u7ELhR6WJeU2SL8Ojk93ByuukSWhNVAs"/>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="pt-20 pb-24 px-gutter min-h-screen">
+<!-- Search and Filter Bar -->
+<div class="mb-6 space-y-3">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-base border border-border-default rounded-lg py-3 pl-10 pr-4 text-on-surface focus:border-primary outline-none transition-all placeholder:text-on-surface-variant" placeholder="Search ticket ID or subject..." type="text"/>
+</div>
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+<button class="flex-none bg-primary text-on-primary-container px-4 py-2 rounded-full font-label-md text-label-md">All Tickets</button>
+<button class="flex-none bg-surface-elevated border border-border-default text-on-surface-variant px-4 py-2 rounded-full font-label-md text-label-md hover:bg-surface-variant">Pending</button>
+<button class="flex-none bg-surface-elevated border border-border-default text-on-surface-variant px-4 py-2 rounded-full font-label-md text-label-md hover:bg-surface-variant">Critical</button>
+<button class="flex-none bg-surface-elevated border border-border-default text-on-surface-variant px-4 py-2 rounded-full font-label-md text-label-md hover:bg-surface-variant">Resolved</button>
+<button class="flex-none bg-surface-elevated border border-border-default text-on-surface-variant px-2 py-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</button>
+</div>
+</div>
+<!-- Ticket Card List -->
+<div class="space-y-3">
+<!-- Ticket Card 1: Critical -->
+<div class="bg-surface-container border border-border-subtle rounded-xl p-4 active:scale-[0.98] transition-transform">
+<div class="flex justify-between items-start mb-3">
+<span class="font-label-sm text-label-sm font-data-tabular text-text-secondary">#TK-8492</span>
+<div class="status-pill bg-status-critical/15 text-status-critical border border-status-critical/20">
+<span class="font-label-sm text-label-sm">CRITICAL</span>
+</div>
+</div>
+<h3 class="font-body-lg text-body-lg font-semibold text-text-primary mb-2 line-clamp-1">MRI Scanner Connectivity Failure</h3>
+<div class="flex items-center gap-2 mb-4">
+<div class="w-5 h-5 rounded-full bg-surface-variant overflow-hidden border border-outline-variant">
+<img alt="User" data-alt="Close up of a medical professional's avatar icon with soft studio lighting. High-end dark UI aesthetic with minimal features." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAKTSZd_DN1rbhgOw5KMHQ2m5EBHZyrjpho_f6cTfEpJj2IJosnNT_0p256ckprIwSuDCzEfvRoPA2TpsCuVyTMkwljVgfhsPQgtd7P7c7Rf-PI0ffGMS90xY7nKxJr7-Hi86Mz9cHbbyuafM1UBAi6IdxdLqDhB3NJoQEmxQlrRN9w4F4sHuVzWJVLLS_cWGidWzfTPlzF_BFwvq59zxw4KSFEdrhX8Khu6zY9TU8YCCHySuWmMgoJtmEQyDDbZICK36OYIoczSo"/>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Dr. Aris Thorne • Radiology Dept.</span>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-border-subtle">
+<div class="flex items-center gap-1 text-text-secondary">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="font-label-md text-label-md">12m ago</span>
+</div>
+<button class="text-primary font-label-md text-label-md flex items-center gap-1">
+                        View Details <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Ticket Card 2: In Progress -->
+<div class="bg-surface-container border border-border-subtle rounded-xl p-4 active:scale-[0.98] transition-transform">
+<div class="flex justify-between items-start mb-3">
+<span class="font-label-sm text-label-sm font-data-tabular text-text-secondary">#TK-8488</span>
+<div class="status-pill bg-status-progress/15 text-status-progress border border-status-progress/20">
+<span class="font-label-sm text-label-sm">IN PROGRESS</span>
+</div>
+</div>
+<h3 class="font-body-lg text-body-lg font-semibold text-text-primary mb-2 line-clamp-1">ERP Access Credentials Reset</h3>
+<div class="flex items-center gap-2 mb-4">
+<div class="w-5 h-5 rounded-full bg-surface-variant overflow-hidden border border-outline-variant">
+<img alt="User" data-alt="Avatar icon of a hospital staff member, minimalist design, dark background, blue highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9jjB9Orm36HpLf8YcKxuNkmb7g2e0tNZD4B8tspf20vkpl1ZciW4-7aak698S3PZHl6KUwnP9LaixcfefdyFGK4jUWZwJXuAOJYx-ZbGGReeYpBxfNAAmlZmlwv0KJzaZ4HlE1kDap0291zZ8tH8askjMpcGk4CyTsGmDTbXKp36-U-zv_VHeZOAJEQE8Zbmz6AORQkpMIG8CzL4TX0us9BV2owqwoVggzFoeHq8iBHp-sNonU37dtPGVIfTpuhsjtThqOMBOFio"/>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Sarah Jenkins • Administration</span>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-border-subtle">
+<div class="flex items-center gap-1 text-text-secondary">
+<span class="material-symbols-outlined text-[18px]">history</span>
+<span class="font-label-md text-label-md">2h ago</span>
+</div>
+<button class="text-primary font-label-md text-label-md flex items-center gap-1">
+                        View Details <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Ticket Card 3: Hold -->
+<div class="bg-surface-container border border-border-subtle rounded-xl p-4 active:scale-[0.98] transition-transform">
+<div class="flex justify-between items-start mb-3">
+<span class="font-label-sm text-label-sm font-data-tabular text-text-secondary">#TK-8485</span>
+<div class="status-pill bg-status-hold/15 text-status-hold border border-status-hold/20">
+<span class="font-label-sm text-label-sm">ON HOLD</span>
+</div>
+</div>
+<h3 class="font-body-lg text-body-lg font-semibold text-text-primary mb-2 line-clamp-1">New Workstation Hardware Procurement</h3>
+<div class="flex items-center gap-2 mb-4">
+<div class="w-5 h-5 rounded-full bg-surface-variant overflow-hidden border border-outline-variant">
+<img alt="User" data-alt="Close-up avatar of a tech-focused medical office worker in a dark enterprise UI theme. High contrast and minimalist." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHqMi2ARuiRwyB7pkJzT82BYbsPOhhlCneZT9rnRhrEt3pn_MleGlqs02z-hJTqtkDvpVYHEeGunmPjJboxgrPvUqpO_clZIuQxaSYTLCU7K9hiLRAlkob7Vo4dMfbmMH-8T2az5qnoamG2RYNHIfoSC47ACGCVuBpg-vEKfUZAGfEVG8wZr1VBjfONM77oHe6TjY6xQ2qzeQtC7RFLt2XTqtvspKk9UOMnQtLMkQN9GqH3ddeQK2Z_7aykP8du_OGsWr8NgSyRa0"/>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Mark Wallace • IT Dept.</span>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-border-subtle">
+<div class="flex items-center gap-1 text-text-secondary">
+<span class="material-symbols-outlined text-[18px]">pause_circle</span>
+<span class="font-label-md text-label-md">5h ago</span>
+</div>
+<button class="text-primary font-label-md text-label-md flex items-center gap-1">
+                        View Details <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Ticket Card 4: Open -->
+<div class="bg-surface-container border border-border-subtle rounded-xl p-4 active:scale-[0.98] transition-transform">
+<div class="flex justify-between items-start mb-3">
+<span class="font-label-sm text-label-sm font-data-tabular text-text-secondary">#TK-8481</span>
+<div class="status-pill bg-status-open/15 text-status-open border border-status-open/20">
+<span class="font-label-sm text-label-sm">OPEN</span>
+</div>
+</div>
+<h3 class="font-body-lg text-body-lg font-semibold text-text-primary mb-2 line-clamp-1">Printer Jams in Nursing Station B</h3>
+<div class="flex items-center gap-2 mb-4">
+<div class="w-5 h-5 rounded-full bg-surface-variant overflow-hidden border border-outline-variant">
+<img alt="User" data-alt="Avatar icon of a nurse or medical assistant in a dark theme, minimalist styling." src="https://lh3.googleusercontent.com/aida-public/AB6AXuArATCMzEfKsUm6W2PEWTGqNcbeYvjo8bI6a_vPLQjGtLaLTtjJu1msh35KkUDGzviFkq8f9uxCRdatBSeiRYPW84ONqLtAi3JrHOM0MdwhjJc5xJSDb0zLlRikgEutQF850n4gKcFk66DDXH0DynJm0FEFvUTSQLrBBjY71jk4tssKwBCejHc-bC3vQptFFPSlVGMittojckxAfm4rw-jSEPRUt66BOdK77ryvgcVFLZjexwZIvYQkehRo9CYrZHtMLFWYQ9Ehkgw"/>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Julie Vane • Floor 3 Nursing</span>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-border-subtle">
+<div class="flex items-center gap-1 text-text-secondary">
+<span class="material-symbols-outlined text-[18px]">priority_high</span>
+<span class="font-label-md text-label-md">1d ago</span>
+</div>
+<button class="text-primary font-label-md text-label-md flex items-center gap-1">
+                        View Details <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Ticket Card 5: Resolved -->
+<div class="bg-surface-container border border-border-subtle rounded-xl p-4 opacity-75 active:scale-[0.98] transition-transform">
+<div class="flex justify-between items-start mb-3">
+<span class="font-label-sm text-label-sm font-data-tabular text-text-secondary">#TK-8472</span>
+<div class="status-pill bg-status-resolved/15 text-status-resolved border border-status-resolved/20">
+<span class="font-label-sm text-label-sm">RESOLVED</span>
+</div>
+</div>
+<h3 class="font-body-lg text-body-lg font-semibold text-text-primary mb-2 line-clamp-1">Database Sync Error - Weekly Report</h3>
+<div class="flex items-center gap-2 mb-4">
+<div class="w-5 h-5 rounded-full bg-surface-variant overflow-hidden border border-outline-variant">
+<img alt="User" data-alt="Minimalist avatar for a medical researcher or analyst in dark enterprise UI style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuClHtCxtUybdLb6Qr8kOOSXWPjs_VSD5jvs9O26k-bBM7mUC4DlpqF2sKAxxexKNlavD1NLu1b412CWjyU3rAgFZbhhuPza7Fm-jt9bbC52gkxCLW7M0v4VDkMrBstKgEvw205rwETO_7EF9suCL2hJ-F9zBO6amdbK4oEGqAmDKOGK-6U4xuxgrBYq__6K7zDUwGU_4VAG95i1f38XVgND3sRtpdBDsEiGRkswjKQA-UZva0RG61m3IFMKub_ITRmS1YKQp3AndPo"/>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Dr. Elena K. • Analytics</span>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-border-subtle">
+<div class="flex items-center gap-1 text-text-secondary">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="font-label-md text-label-md">2d ago</span>
+</div>
+<button class="text-primary font-label-md text-label-md flex items-center gap-1">
+                        View Details <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed right-6 bottom-24 w-14 h-14 bg-primary text-on-primary-container rounded-2xl shadow-xl flex items-center justify-center active:scale-90 transition-transform duration-150 z-40">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface-container border-t border-border-subtle flex justify-around items-center h-16 pb-safe">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary font-bold" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">confirmation_number</span>
+<span class="font-label-md text-label-md">Tickets</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Users</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-md text-label-md">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<script>
+        // Simple Interaction logic
+        document.querySelectorAll('.active\\:scale-95, .active\\:scale-\\[0\\.98\\]').forEach(button => {
+            button.addEventListener('touchstart', () => {
+                // Visual feedback managed by Tailwind classes
+            });
+        });
+
+        // Search bar focus behavior
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('border-primary');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('border-primary');
+        });
+    </script>
+</body></html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ticket Detail Panel - MedHelp Enterprise</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error-container": "#ffdad6",
+                    "status-closed": "#6B7280",
+                    "text-secondary": "#9AA0A6",
+                    "secondary-fixed-dim": "#c1c7cd",
+                    "primary-container": "#528dff",
+                    "surface-elevated": "#1C1F26",
+                    "on-tertiary-fixed-variant": "#6d3a00",
+                    "tertiary-container": "#d87802",
+                    "surface-variant": "#343538",
+                    "on-tertiary-container": "#432100",
+                    "status-open": "#4F8CFF",
+                    "on-surface": "#e3e2e6",
+                    "surface-base": "#0B0C0F",
+                    "surface-container-low": "#1b1b1f",
+                    "status-critical": "#EF4444",
+                    "on-primary": "#002d6c",
+                    "inverse-primary": "#0059c6",
+                    "surface-container": "#1f1f23",
+                    "text-primary": "#E8EAED",
+                    "outline": "#8c909f",
+                    "on-primary-fixed-variant": "#004398",
+                    "outline-variant": "#424753",
+                    "border-subtle": "#1E2128",
+                    "tertiary": "#ffb77b",
+                    "status-resolved": "#22C55E",
+                    "on-error": "#690005",
+                    "inverse-on-surface": "#303034",
+                    "surface": "#121316",
+                    "on-surface-variant": "#c2c6d6",
+                    "error-container": "#93000a",
+                    "surface-container-lowest": "#0d0e11",
+                    "text-tertiary": "#5F6368",
+                    "border-default": "#2A2E36",
+                    "on-tertiary-fixed": "#2e1500",
+                    "primary": "#afc6ff",
+                    "status-progress": "#F59E0B",
+                    "secondary-fixed": "#dde3e9",
+                    "on-primary-fixed": "#001a43",
+                    "background": "#121316",
+                    "surface-dim": "#121316",
+                    "on-secondary-fixed-variant": "#41474d",
+                    "surface-bright": "#38393c",
+                    "on-tertiary": "#4d2700",
+                    "secondary-container": "#41474d",
+                    "tertiary-fixed": "#ffdcc2",
+                    "surface-tint": "#afc6ff",
+                    "on-primary-container": "#00275f",
+                    "surface-container-high": "#292a2d",
+                    "secondary": "#c1c7cd",
+                    "primary-fixed-dim": "#afc6ff",
+                    "on-background": "#e3e2e6",
+                    "primary-fixed": "#d9e2ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "density-comfortable": "16px",
+                    "density-compact": "8px",
+                    "container-padding": "24px",
+                    "gutter": "16px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "label-sm": ["JetBrains Mono"],
+                    "label-md": ["JetBrains Mono"],
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "data-tabular": ["JetBrains Mono"],
+                    "headline-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-sm": ["10px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "data-tabular": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0B0C0F;
+            color: #E8EAED;
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .panel-transition {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0B0C0F;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #2A2E36;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="overflow-hidden">
+<!-- Mock Background Page to provide context for the Slide-out -->
+<div class="fixed inset-0 flex bg-surface-base">
+<!-- Sidebar Navigation (Mandatory Command) -->
+<aside class="hidden md:flex flex-col fixed left-0 top-0 bottom-0 w-[260px] bg-surface border-r border-border-subtle z-40 pt-16">
+<nav class="flex-1 px-2 space-y-1 mt-4">
+<a class="flex items-center text-primary bg-surface-container-high border-l-4 border-primary font-bold px-4 py-3" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center text-text-secondary hover:bg-surface-container hover:text-text-primary px-4 py-3 transition-all duration-150" href="#">
+<span class="material-symbols-outlined mr-3">confirmation_number</span>
+<span class="font-label-md text-label-md">Tickets</span>
+</a>
+<a class="flex items-center text-text-secondary hover:bg-surface-container hover:text-text-primary px-4 py-3 transition-all duration-150" href="#">
+<span class="material-symbols-outlined mr-3">domain</span>
+<span class="font-label-md text-label-md">Departments</span>
+</a>
+</nav>
+<div class="p-4 border-t border-border-subtle">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">local_hospital</span>
+</div>
+<div>
+<div class="font-label-md text-label-md text-text-primary">Helpdesk</div>
+<div class="text-[10px] text-text-secondary">Clinical Support</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content (Faded Backdrop) -->
+<main class="flex-1 ml-[260px] p-8 opacity-40">
+<h1 class="font-headline-md text-headline-md mb-6">Ticket Management Queue</h1>
+<div class="space-y-4">
+<div class="h-12 bg-surface-elevated border border-border-default rounded flex items-center px-4 justify-between">
+<div class="flex items-center gap-4">
+<span class="font-label-md text-label-md text-status-open">#TK-8942</span>
+<span class="font-body-md text-body-md">EHR Connectivity issues in ICU Ward B</span>
+</div>
+<span class="px-2 py-1 bg-status-open/15 text-status-open font-label-sm text-label-sm rounded uppercase">Open</span>
+</div>
+<div class="h-12 bg-surface-elevated border border-border-default rounded opacity-50"></div>
+<div class="h-12 bg-surface-elevated border border-border-default rounded opacity-50"></div>
+<div class="h-12 bg-surface-elevated border border-border-default rounded opacity-50"></div>
+</div>
+</main>
+</div>
+<!-- Overlay / Backdrop -->
+<div class="fixed inset-0 bg-black/60 z-[50] backdrop-blur-sm"></div>
+<!-- TICKET DETAIL SLIDE-OUT PANEL -->
+<section class="fixed top-0 right-0 h-full w-[600px] bg-surface-base border-l border-border-default shadow-2xl z-[60] flex flex-col panel-transition">
+<!-- Header -->
+<header class="h-16 flex items-center justify-between px-6 bg-surface border-b border-border-subtle shrink-0">
+<div class="flex items-center gap-4">
+<span class="font-label-md text-label-md text-status-open font-bold tracking-wider">#TK-8942</span>
+<div class="flex items-center px-2.5 py-0.5 rounded-full bg-status-open/10 border border-status-open/20">
+<span class="w-1.5 h-1.5 rounded-full bg-status-open mr-2"></span>
+<span class="font-label-sm text-label-sm text-status-open uppercase">Open</span>
+</div>
+</div>
+<button aria-label="Close panel" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-elevated text-text-secondary transition-colors">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</header>
+<!-- Content Area -->
+<div class="flex-1 overflow-y-auto custom-scrollbar">
+<!-- Section 1: Subject & Metadata -->
+<div class="p-6 space-y-4">
+<h1 class="font-headline-sm text-headline-sm text-text-primary leading-tight">EHR Connectivity issues in ICU Ward B</h1>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-highest">
+<img alt="Dr. Sarah Chen" class="w-full h-full object-cover" data-alt="A professional headshot of a female doctor in her late 30s with dark hair pulled back, wearing a white clinical coat and a stethoscope around her neck. She has a focused yet approachable expression, set against a soft-focus clinical hospital hallway background with cool blue and white tones that match the enterprise UI aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRoxKeIIOex7BV5Ezq2CwZshnBFhr2GycZAMO-th-l6b7YWL7ZLv3ToFUHENtmV2v_fIBmXub5-y8i6-7DEz7QkEpbxHS4v5wbZPyoZ5Sgdw2RYyFH546UITkPvOLHsy75YqIlWDa3sHxt5AbqJIRDLCzL6g9PKmwxmYRR7cFnXnWkDe-eo-neNb3hmBBY9wG_GDmSRZOY9Jt_OF_paWZ505VbcS82SlT5c6_KeKLkOKx3u20z31_XiFsNHBhLEZDSfcb_x56RPGc"/>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-text-primary">Created by <span class="font-semibold">Dr. Sarah Chen</span></span>
+<span class="font-label-sm text-label-sm text-text-secondary">Jan 15, 2026 at 09:30 AM</span>
+</div>
+</div>
+<div class="inline-flex items-center px-3 py-1 bg-surface-elevated border border-border-default rounded">
+<span class="material-symbols-outlined text-[16px] mr-2 text-text-secondary">medical_services</span>
+<span class="font-label-md text-label-md text-text-secondary uppercase tracking-tight">Cardiology Department</span>
+</div>
+</div>
+<!-- Section 2: Action Bar -->
+<div class="px-6 py-4 bg-surface-elevated border-y border-border-subtle flex items-center gap-2 overflow-x-auto no-scrollbar">
+<button class="px-4 py-2 bg-primary text-on-primary font-label-md text-label-md rounded flex items-center whitespace-nowrap hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined mr-2 text-[18px]">person_add</span>
+                    Assign
+                </button>
+<button class="px-4 py-2 bg-surface border border-border-default text-text-primary font-label-md text-label-md rounded flex items-center whitespace-nowrap hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined mr-2 text-[18px]">sync_alt</span>
+                    Change Status
+                </button>
+<button class="px-4 py-2 bg-surface border border-border-default text-text-primary font-label-md text-label-md rounded flex items-center whitespace-nowrap hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined mr-2 text-[18px]">chat_bubble</span>
+                    Add Comment
+                </button>
+<button class="px-4 py-2 border border-status-critical/30 text-status-critical font-label-md text-label-md rounded flex items-center whitespace-nowrap hover:bg-status-critical/5 transition-colors ml-auto">
+<span class="material-symbols-outlined mr-2 text-[18px]">priority_high</span>
+                    Escalate
+                </button>
+</div>
+<!-- Section 3: Description -->
+<div class="p-6">
+<h3 class="font-label-md text-label-md text-text-secondary uppercase mb-3">Description</h3>
+<div class="p-4 bg-surface rounded border border-border-subtle">
+<p class="font-body-md text-body-md text-text-primary leading-relaxed">
+                        The Electronic Health Record system is intermittently losing connection in ICU Ward B. This is critical for patient monitoring. System timeouts are occurring every 5-10 minutes, making it impossible to record vitals in real-time. Please investigate network stability in the north-east corner of the ward.
+                    </p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-px bg-border-subtle border-y border-border-subtle">
+<!-- Section 5 (Part 1): Properties -->
+<div class="bg-surface-base p-6 space-y-4">
+<h3 class="font-label-md text-label-md text-text-secondary uppercase mb-4">Properties</h3>
+<div class="space-y-3">
+<div class="flex justify-between items-center">
+<span class="font-body-sm text-body-sm text-text-secondary">Priority</span>
+<span class="px-2 py-0.5 bg-status-critical/15 text-status-critical font-label-sm text-label-sm rounded">Critical</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-sm text-body-sm text-text-secondary">Category</span>
+<span class="font-label-md text-label-md text-text-primary">Network</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-sm text-body-sm text-text-secondary">SLA</span>
+<span class="font-label-md text-label-md text-status-progress">Standard - Due in 2h</span>
+</div>
+</div>
+</div>
+<!-- Attached Resources (Extra for design quality) -->
+<div class="bg-surface-base p-6">
+<h3 class="font-label-md text-label-md text-text-secondary uppercase mb-4">System Context</h3>
+<div class="space-y-3">
+<div class="flex items-center gap-2 p-2 bg-surface-elevated rounded border border-border-default">
+<span class="material-symbols-outlined text-[20px] text-primary">router</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm">Switch-ICU-B01</span>
+<span class="text-[10px] text-status-critical">Operational Alert</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 4: Activity Timeline -->
+<div class="p-6">
+<h3 class="font-label-md text-label-md text-text-secondary uppercase mb-6">Activity Timeline</h3>
+<div class="relative pl-8 space-y-8 before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-border-default">
+<!-- Event 1 -->
+<div class="relative">
+<div class="absolute -left-8 w-6 h-6 rounded-full bg-surface-elevated border-2 border-primary flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-body-md text-body-md text-text-primary"><span class="font-semibold">Sarah Chen</span> created ticket</span>
+<span class="text-[11px] text-text-secondary">09:30 AM</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary italic">"ICU connection is failing continuously. Needs immediate IT support."</p>
+</div>
+</div>
+<!-- Event 2 -->
+<div class="relative">
+<div class="absolute -left-8 w-6 h-6 rounded-full bg-surface-elevated border-2 border-border-default flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-[14px] text-text-secondary">robot</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-body-md text-body-md text-text-primary"><span class="font-semibold">System</span> assigned to IT</span>
+<span class="text-[11px] text-text-secondary">09:31 AM</span>
+</div>
+<span class="text-[11px] font-label-sm text-label-sm text-text-tertiary">Rule: "High Priority Ward Location"</span>
+</div>
+</div>
+<!-- Event 3 (Future placeholder) -->
+<div class="relative">
+<div class="absolute -left-8 w-6 h-6 rounded-full bg-surface-base border-2 border-border-subtle flex items-center justify-center z-10">
+<span class="w-1.5 h-1.5 rounded-full bg-border-subtle"></span>
+</div>
+<div class="flex flex-col opacity-40">
+<span class="font-body-sm text-body-sm">Awaiting first response...</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Footer (Post Comment) -->
+<footer class="p-4 bg-surface border-t border-border-subtle">
+<div class="relative">
+<input class="w-full bg-surface-base border border-border-default rounded-lg px-4 py-3 text-body-md focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all pr-24" placeholder="Add a comment or internal note..." type="text"/>
+<div class="absolute right-2 top-1.5 flex gap-1">
+<button class="p-1.5 hover:bg-surface-elevated rounded text-text-secondary">
+<span class="material-symbols-outlined text-[20px]">attach_file</span>
+</button>
+<button class="px-3 py-1 bg-primary/20 text-primary hover:bg-primary/30 rounded font-label-md text-label-md transition-colors">
+                        Send
+                    </button>
+</div>
+</div>
+</footer>
+</section>
+</body></html>
